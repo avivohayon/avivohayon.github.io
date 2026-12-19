@@ -207,6 +207,6 @@ That last example taught us the most valuable thing the brain does. Each reposit
 
 ## What's next
 
-The brain is only half the story. The other half is what the tools do with it. The next article looks at a code reviewer that reads this brain, so it reviews code like a teammate who knows how we build things, not like a generic tool that finds generic issues. It also covers how we measure whether a reviewer like that actually gets better.
+The brain is only half the story. The other half is what the tools do with it. [The next article](/writing/measured-not-guessed) looks at a code reviewer that reads this brain, so it reviews code like a teammate who knows how we build things, not like a generic tool that finds generic issues. It also covers how we measure whether a reviewer like that actually gets better.
 
 If you're building something similar inside a company that already exists, I'd like to hear what your hardest brownfield problem was.
