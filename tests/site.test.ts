@@ -197,3 +197,24 @@ describe('feeds and sections', () => {
     expect(existsSync(join(DIST, '404.html'))).toBe(true);
   });
 });
+
+describe('about page', () => {
+  const root = parse(read('about.html'));
+  it('has the hero, the framed portrait, how I work, the path, why HoldOut and links', () => {
+    expect(root.querySelectorAll('h1').length).toBe(1);
+    expect(root.querySelector('.portrait-frame .portrait-cell')).not.toBeNull();
+    expect(root.querySelectorAll('.principles > li').length).toBeGreaterThanOrEqual(3);
+    expect(root.querySelector('.path .path-step.is-now')).not.toBeNull();
+    expect(root.querySelector('.why-holdout')?.text).toContain('holdout');
+    expect(root.querySelectorAll('.about-links a[rel~="me"]').length).toBeGreaterThanOrEqual(2);
+  });
+  it('shows a photo only when the file exists, never a broken image', () => {
+    const img = root.querySelector('.portrait-photo img');
+    if (img) expect(existsSync(join('public', img.getAttribute('src')!))).toBe(true);
+    else expect(root.querySelector('.portrait-empty')).not.toBeNull();
+  });
+  it('the Markdown twin carries the same facts', () => {
+    const md = read('about.md');
+    for (const h of ['## How I work', '## The path so far', '## Why HoldOut', '## Elsewhere']) expect(md).toContain(h);
+  });
+});

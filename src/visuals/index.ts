@@ -7,9 +7,6 @@ import { startVisual, svg, box, arrow, text, badge, panel, legend, path, rect, c
 export type Anim = 'cascade-draw';
 export interface Visual { caption: string; render: () => string; extra?: string; anim?: Anim; style?: string }
 
-const shape = (d: string, kind: Kind, label: string, sub: string, cx: number, cy: number) =>
-  `<g class="v-node v-${kind}" style="--i:0"><path d="${d}"/><text class="v-t" x="${cx}" y="${cy}" text-anchor="middle">${esc(label)}</text><text class="v-s" x="${cx}" y="${cy + 17}" text-anchor="middle">${esc(sub)}</text></g>`;
-
 // ---------- An organization's brain ----------
 
 const contextTax = () => svg('context-tax', 720, 345, 'The context tax',

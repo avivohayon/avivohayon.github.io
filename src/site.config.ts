@@ -37,3 +37,7 @@ export const SECTIONS = [
 ] as const;
 
 export type SectionId = (typeof SECTIONS)[number]['id'];
+
+/** The story behind the name, shown on the About page and in its Markdown twin. */
+export const WHY_HOLDOUT =
+  "In machine learning, the holdout is the set of examples you never train or tune on. It's the honest test: it tells you whether an improvement is real or only looks real. That's the idea behind this site: ideas tested against something they weren't built to please. The logo is an H made of nine cells, and the lit one in the middle is the piece held out.";

@@ -45,6 +45,13 @@ Readers should: (0) like it and read easily, because nothing is over-coloured an
 - **Callouts** (`> [!NOTE]`, `[!IDEA]`, `[!ME]`, `[!TRAP]`): an icon, a mono label, a tinted background and a border, in periwinkle, aqua, lilac and amber. Amber is used for traps only.
 - **Code blocks:** the HoldOut code theme (`src/design/code-theme.mjs`: lilac keywords, aqua strings, periwinkle functions, amber numbers), a header with the language and a copy button.
 
+## About
+
+- **Hero:** "Hi, I'm Aviv." with the name in the title gradient, a one-line lead and three fact chips. Beside it, the portrait in the HoldOut grid: faint 3x3 lines over the photo and the center cell outlined in aqua (pulsing when motion is rich), caption "fig. 1 · the author, held out". Hovering the photo fades the grid.
+- **The photo:** drop it at `public/images/about/aviv.jpg` (square, at least 640px). Until the file exists the frame shows the logo, so the page never has a broken image.
+- Then the intro, **How I work** (four numbered principle cards), **The path so far** (a rail with a dot per step, the current one lit aqua), **Why HoldOut** (the story of the name next to the large logo), and links.
+- The facts live in `src/content/pages/about.md` (frontmatter), so the Markdown twin carries them too.
+
 ## Visuals
 
 - Diagrams and charts are inline SVG drawn in code (`src/visuals`), so they're sharp, light, themeable and accessible.
