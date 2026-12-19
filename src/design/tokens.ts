@@ -17,8 +17,9 @@ export const TOKENS = {
     dev: '#8E9BB2', // "dev / training" in charts, the logo's grid
     ghost: '#5A6B88', // the logo's ghost cells
     // Article colors (DESIGN.md, "Articles"): a cool family that pops without competing with the accent.
-    ice: '#9FE8FF', // the end of the article title's gradient
-    heading: '#CFE0FF', // section headings (##): brighter than body, a cool tint
+    titleStart: '#AEEFE2', // article title gradient, night aurora: soft aqua
+    titleEnd: '#B7A4FF', // to soft violet
+    heading: '#EEF3FA', // section headings (##): a light, near-white cool tone
     periwinkle: '#A8C7FF', // NOTE callouts
     lilac: '#C9B8FF', // sub-headings (###), FROM ME callouts
     amber: '#FFC983', // TRAP callouts only

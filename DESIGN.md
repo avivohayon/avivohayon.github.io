@@ -41,7 +41,7 @@ Readers should: (0) like it and read easily, because nothing is over-coloured an
 
 ## Articles
 
-- **Title** fades from white to ice blue (`--color-ice`) on every line. **`##` sections** open like a new chapter: a hairline with a short aqua mark, the section number small in aqua mono above, then a bold heading in a bright cool tint (`--color-heading`). **`###`** are lilac. Body text stays soft grey.
+- **Title** fades from soft aqua to soft violet on every line, the "night aurora" (`--color-title-start`, `--color-title-end`): two colors only, kept soft. **`##` sections** open like a new chapter: a hairline with a short aqua mark, the section number small in aqua mono above, then a bold heading in a light, near-white cool tone (`--color-heading`). **`###`** are lilac. Body text stays soft grey.
 - **Callouts** (`> [!NOTE]`, `[!IDEA]`, `[!ME]`, `[!TRAP]`): an icon, a mono label, a tinted background and a border, in periwinkle, aqua, lilac and amber. Amber is used for traps only.
 - **Code blocks:** the HoldOut code theme (`src/design/code-theme.mjs`: lilac keywords, aqua strings, periwinkle functions, amber numbers), a header with the language and a copy button.
 

@@ -219,9 +219,9 @@ h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-vi
 }
 
 /* ---------- Articles: heading colors, callouts, code (DESIGN.md, "Articles") ---------- */
-/* Title: each line fades from white to ice, so the color shows on every line. */
+/* Title: each line fades soft aqua to soft violet (night aurora), so the color shows on every line. */
 .title-ink {
-  background: linear-gradient(90deg, var(--color-text), var(--color-ice));
+  background: linear-gradient(90deg, var(--color-title-start), var(--color-title-end));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
