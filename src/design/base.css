@@ -318,11 +318,20 @@ article mark { background: none; color: var(--color-text); box-shadow: inset 0 -
 .graph-info strong { color: var(--color-text); }
 .graph-tags { font-family: var(--font-mono); font-size: var(--size-xs); color: var(--color-faint); }
 
-/* Draw-in: pieces fade up in reading order, lines draw themselves (added by script only when motion is rich). */
-.visual-anim .v-node { opacity: 0; transform: translateY(6px); transform-box: fill-box; transition: opacity 500ms var(--motion-ease), transform 500ms var(--motion-ease); transition-delay: min(calc(var(--i, 0) * 45ms), 1.4s); }
-.visual-anim .v-edge, .visual-anim .v-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--motion-ease); transition-delay: min(calc(var(--i, 0) * 45ms), 1.4s); }
-.visual-anim .v-dash { stroke-dasharray: none; }
-.visual-anim.in .v-node { opacity: 1; transform: none; }
-.visual-anim.in .v-edge, .visual-anim.in .v-line { stroke-dashoffset: 0; }
-.visual-anim.in .v-dash { stroke-dasharray: 4 4; }
-[data-visual="gradual-discovery"].visual-anim .v-node { transition-delay: calc(var(--i, 0) * 120ms); }
+/* Animation type 1: "Cascade Draw" (DESIGN.md, "Animation types").
+   When a visual scrolls into view, its pieces fade up in reading order and its lines draw themselves.
+   The script in EntryLayout adds .visual-anim (rich motion only) and then .in when 25% is visible.
+   Tune it per visual with the custom properties below, e.g. style="--cd-stagger: 120ms". */
+.visual[data-anim="cascade-draw"] {
+  --cd-stagger: 45ms;   /* delay between pieces, in drawing order */
+  --cd-cap: 1.4s;       /* no piece waits longer than this */
+  --cd-rise: 6px;       /* pieces start this far below their place */
+  --cd-fade: 500ms;     /* fade and rise time per piece */
+  --cd-draw: 900ms;     /* time for a line to draw itself */
+}
+.visual-anim[data-anim="cascade-draw"] .v-node { opacity: 0; transform: translateY(var(--cd-rise)); transform-box: fill-box; transition: opacity var(--cd-fade) var(--motion-ease), transform var(--cd-fade) var(--motion-ease); transition-delay: min(calc(var(--i, 0) * var(--cd-stagger)), var(--cd-cap)); }
+.visual-anim[data-anim="cascade-draw"] .v-edge, .visual-anim[data-anim="cascade-draw"] .v-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--cd-draw) var(--motion-ease); transition-delay: min(calc(var(--i, 0) * var(--cd-stagger)), var(--cd-cap)); }
+.visual-anim[data-anim="cascade-draw"] .v-dash { stroke-dasharray: none; }
+.visual-anim[data-anim="cascade-draw"].in .v-node { opacity: 1; transform: none; }
+.visual-anim[data-anim="cascade-draw"].in .v-edge, .visual-anim[data-anim="cascade-draw"].in .v-line { stroke-dashoffset: 0; }
+.visual-anim[data-anim="cascade-draw"].in .v-dash { stroke-dasharray: 4 4; }

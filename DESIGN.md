@@ -50,7 +50,29 @@ Readers should: (0) like it and read easily, because nothing is over-coloured an
 - Diagrams and charts are inline SVG drawn in code (`src/visuals`), so they're sharp, light, themeable and accessible.
 - **One color meaning everywhere:** grey-blue outline = a script or check, aqua = an AI step, lilac = a person, deep navy = data at rest, amber = a problem or trap. Arrows are faint grey, and aqua where the main path matters.
 - Labels in Geist, small notes in Geist Mono. Each visual sits in a deep navy frame with a caption under it.
-- Rich motion: boxes fade up in reading order and arrows draw themselves when a visual scrolls into view. The relation graph is interactive: select a page to see its type, tags and links.
+- Motion uses a named animation type (below). The relation graph is also interactive: select a page to see its type, tags and links.
+
+## Animation types
+
+Named so we can ask for one by name ("draw it as a Cascade Draw").
+
+### 1. Cascade Draw
+
+**What it does:** when a visual scrolls into view, its pieces appear one after another in reading order. Boxes and labels fade up from slightly below; arrows and chart lines draw themselves from start to end. It reads like the diagram being sketched in front of you, in the order you'd explain it.
+
+**The look it animates (the "flow diagram" theme):** a deep navy frame (`--color-deep`, 16px corners, hairline border) with a caption under it; rounded boxes (8px) whose outline color carries the meaning (grey-blue script or check, aqua AI step, lilac person, navy data, amber problem); labels in Geist 13px, notes in Geist Mono 10.5px; faint grey arrows, aqua on the main path; dashed lines for optional or "only sometimes" paths; a small colour key at the bottom.
+
+| Setting | Default | What it controls |
+|---|---|---|
+| `--cd-stagger` | 45ms | delay between pieces, in drawing order |
+| `--cd-cap` | 1.4s | the longest any piece waits, so big visuals still finish quickly |
+| `--cd-rise` | 6px | how far below its place a piece starts |
+| `--cd-fade` | 500ms | fade-and-rise time per piece |
+| `--cd-draw` | 900ms | time for a line to draw itself |
+| easing | `--motion-ease` | `cubic-bezier(0.2, 0.7, 0.2, 1)`: fast start, soft landing |
+| trigger | 25% visible | it plays once, the first time a visual is a quarter on screen |
+
+**Rules:** the drawing order is the order the code draws pieces, so write a visual in the order you'd explain it. It plays only when motion is `rich`; with `subtle` or `still`, or for readers with "reduce motion", the visual is simply there. Override a setting for one visual with its `style`, as the gradual-discovery visual does to walk through its steps more slowly (`--cd-stagger: 120ms`). Code: `[data-anim="cascade-draw"]` in `src/design/base.css`, the observer in `src/layouts/EntryLayout.astro`.
 - On phones a visual keeps its size and scrolls sideways inside its frame.
 
 ## Motion

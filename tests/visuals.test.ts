@@ -27,7 +27,7 @@ describe('article visuals', () => {
 
   it('a placeholder with a drawn visual becomes the visual, an unknown one stays a draft box', () => {
     const out = enhanceEntryHtml('<!-- visual: dev-holdout | x --><!-- visual: not-drawn-yet | y -->');
-    expect(out).toContain('<figure class="visual" data-visual="dev-holdout">');
+    expect(out).toContain('<figure class="visual" data-visual="dev-holdout" data-anim="cascade-draw">');
     expect(out).toContain('<figure class="visual-slot" data-visual="not-drawn-yet">');
   });
 });

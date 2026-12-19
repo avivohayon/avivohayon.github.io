@@ -24,15 +24,16 @@ A run goes through a fixed chain:
 
 1. **Package.** A script takes a deterministic snapshot of the change, so every later step reads the same diff.
 2. **Scope.** It measures the blast radius: how big the change is, and whether it touches risky surfaces such as authentication, money or a public API.
-3. **Lanes.** Several reviewers run in parallel, each in a fresh context that never saw the code being written, and each with one job:
+3. **Context.** The repository's own rules are always gathered. When the scope says the change is risky, this step also asks the company wiki, through the same small [wiki adapter](/writing/organization-brain#the-plug-and-play-piece) every other workflow uses, what is documented about the code being touched: the rules, and who owns the services it reaches. A narrow change never pays for that lookup.
+4. **Lanes.** Several reviewers run in parallel, each in a fresh context that never saw the code being written, and each with one job:
    - **standards:** the repository's conventions and code quality,
    - **spec:** whether the change does what the ticket asked,
    - **correctness:** logic bugs, error handling, edge cases,
    - **tests:** defects the tests would miss,
    - **security:** runs when the scope flags a risky surface.
-4. **Synthesis.** Findings are merged, deduplicated and ranked into one list.
-5. **Verify.** One adversarial critic re-checks every finding against the diff and its evidence, marks it confirmed or plausible, and drops speculation. No finding survives without evidence.
-6. **Human gate.** A person reads the review, drops or edits findings, and approves. Only then does anything reach the pull request.
+5. **Synthesis.** Findings are merged, deduplicated and ranked into one list.
+6. **Verify.** One adversarial critic re-checks every finding against the diff and its evidence, marks it confirmed or plausible, and drops speculation. No finding survives without evidence.
+7. **Human gate.** A person reads the review, drops or edits findings, and approves. Only then does anything reach the pull request.
 
 <!-- visual: review-chain | The review chain as a pipeline: package, scope, five parallel lanes, synthesis, verify, human gate, posted comments. Deterministic steps and AI steps in different colors. -->
 
@@ -45,7 +46,7 @@ A generic reviewer finds generic issues: a missing null check, a long function. 
 That knowledge comes from two places:
 
 - **The repository's own rules.** The lanes read the repository's agent instructions and any review rules a team adds in a small folder, with no change to the reviewer.
-- **The organization's brain.** On bigger or riskier changes, a step asks the company's [curated wiki](/writing/organization-brain) for the documented rules that apply to the code being touched, each with a citation and an owner.
+- **The organization's brain.** On bigger or riskier changes, the context step asks the company's [curated wiki](/writing/organization-brain) for the documented rules that apply to the code being touched, each with a citation and an owner. Those pages go to the spec lane only. The other lanes judge from the code, because a reviewer handed a document starts citing paperwork instead of defects.
 
 Findings that come from the wiki are handled carefully:
 
@@ -53,6 +54,7 @@ Findings that come from the wiki are handled carefully:
 - Each one quotes the rule and links the page it came from.
 - **The code outranks the page.** A wiki page may be older than the code, so a finding says so instead of insisting.
 - Every disagreement between the code and a page is logged as a gap for the wiki's curators. The reviewer improves the brain while it uses it.
+- **The wiki can't break a review.** If it can't be reached, the review runs exactly as it would have without it.
 
 There's an honest limit here. On a public benchmark there's no ticket and no company wiki, so the spec lane has nothing to check against and the standards lane falls back to general code smells. Whatever we score there is a lower bound on how the reviewer does at home.
 
@@ -119,7 +121,15 @@ First, scripts do the counting:
 - **Attribute:** for each miss, whether no lane ever found it, or a lane found it and a later step lost it (the filter or the verifier).
 - **Slice:** hit rates by lane, by confidence, by verdict, and by how many lanes agreed.
 
-Then a model helps with the part that needs judgment. It reads every miss and every wrong comment and labels it from a fixed list. Misses get labels such as *logic bug*, *API contract*, *error handling*, *concurrency* or *docs mismatch*. Wrong comments get labels such as *duplicate*, *true but unimportant*, *readability nit*, *not a bug* or *only asks for a test*. Each label points to the step that could fix it. A person reviews the labels before anyone acts on them.
+Then a model helps with the part that needs judgment. It puts every mistake into one of **two label buckets**, each answering one question:
+
+- **Misses: why did we miss a real issue?** Labels such as *logic bug*, *API contract*, *error handling*, *concurrency* or *docs mismatch*. They tell us which lane's reasoning to improve.
+- **Wrong comments: why was a comment wrong?** Labels such as *duplicate*, *true but unimportant*, *readability nit*, *not a bug*, *only asks for a test* or *not in the answer key*. They tell us which step lets noise through.
+
+> [!IDEA]
+> Every label points at the step that can fix it. A pile of mistakes becomes a short list of jobs: *logic bug* goes to the correctness lane, *only asks for a test* to the tests lane, *duplicate* to the synthesis step.
+
+The labels are counted after every round, and a person reviews them before anyone acts on them.
 
 Three choices kept the clues honest:
 
