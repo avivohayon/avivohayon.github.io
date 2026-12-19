@@ -1,0 +1,52 @@
+---
+// Everything search engines, link previews and AI agents read from a page's head.
+import { SITE } from '../site.config';
+import { absolute } from '../lib/content';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // page path without extension, e.g. /writing/my-article
+  mdPath: string; // path of the Markdown twin
+  ogImage: string; // path of the preview image
+  type?: 'website' | 'article';
+  published?: Date;
+  updated?: Date;
+  tags?: readonly string[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, path, mdPath, ogImage, type = 'website', published, updated, tags = [], jsonLd = [], noindex = false } = Astro.props;
+const fullTitle = path === '/' ? `${SITE.title}: ${SITE.tagline}` : `${title} | ${SITE.title}`;
+const url = absolute(path);
+const image = absolute(ogImage);
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, url: SITE.url, inLanguage: SITE.lang };
+const blocks = [website, ...jsonLd];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={url} />
+<meta name="author" content={SITE.author.name} />
+<meta property="og:site_name" content={SITE.title} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+{published && <meta property="article:published_time" content={published.toISOString()} />}
+{updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+{tags.map((t) => <meta property="article:tag" content={t} />)}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<link rel="alternate" type="text/markdown" href={absolute(mdPath)} title="Markdown version for AI agents" />
+<link rel="alternate" type="application/rss+xml" href={absolute('/rss.xml')} title={SITE.title} />
+<link rel="help" type="text/plain" href={absolute('/llms.txt')} title="llms.txt" />
+<link rel="sitemap" href={absolute('/sitemap-index.xml')} />
+{blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryList from '../components/EntryList.astro';
+import { SITE } from '../site.config';
+import { liveSections } from '../lib/content';
+const sections = await liveSections();
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.jobTitle,
+  url: SITE.url, sameAs: SITE.author.sameAs,
+};
+---
+<BaseLayout title={SITE.title} description={SITE.description} path="/" mdPath="/index.md" ogImage="/og/site.png" jsonLd={[person]}>
+  <h1>{SITE.title}</h1>
+  <p class="muted">{SITE.tagline}</p>
+  <p>I build AI-native infrastructure: the context that AI tools need to understand an organization, and the
+    measurement that makes AI workflows get better on purpose. <a href="/about">More about me</a>.</p>
+  {sections.map((s) => (
+    <section>
+      <h2><a href={`/${s.id}`}>{s.label}</a></h2>
+      <EntryList section={s.id} entries={s.entries.slice(0, 3)} headingLevel={3} />
+    </section>
+  ))}
+</BaseLayout>

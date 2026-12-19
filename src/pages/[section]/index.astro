@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryList from '../../components/EntryList.astro';
+import { SITE } from '../../site.config';
+import { absolute, liveSections } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await liveSections()).map((s) => ({ params: { section: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const description = `${s.blurb} ${SITE.author.name} on AI engineering, organizational context and evaluation.`;
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: s.label, item: absolute(`/${s.id}`) },
+  ],
+};
+const page = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.label, url: absolute(`/${s.id}`) };
+---
+<BaseLayout title={s.label} description={description} path={`/${s.id}`} mdPath={`/${s.id}.md`} ogImage="/og/site.png" jsonLd={[page, crumbs]}>
+  <h1>{s.label}</h1>
+  <p class="muted">{s.blurb}</p>
+  <EntryList section={s.id} entries={s.entries} />
+</BaseLayout>

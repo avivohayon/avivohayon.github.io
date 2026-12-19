@@ -1,0 +1,35 @@
+{
+  "name": "avivohayon-dev",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && node scripts/check-tokens.mjs",
+    "test:build": "SITE_FIXTURES=1 astro build --outDir .test-dist",
+    "test": "npm run test:build && vitest run",
+    "safety": "python3 \"${BANNED_TERMS_SCRIPT:-$HOME/second-brain/scripts/banned_terms_check.py}\" --terms \"${BANNED_TERMS_FILE:-$HOME/.config/holdout/banned-terms}\"",
+    "lighthouse": "lhci autorun"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/inter": "^5.3.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.5.2",
+    "satori": "^0.67.1",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "node-html-parser": "^9.0.22",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,15 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+const about = (await getEntry('pages', 'about'))!;
+const { Content } = await render(about);
+const person = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.jobTitle, url: SITE.author.url, sameAs: SITE.author.sameAs },
+};
+---
+<BaseLayout title={about.data.title} description={about.data.description} path="/about" mdPath="/about.md" ogImage="/og/site.png" jsonLd={[person]}>
+  <h1>{about.data.title}</h1>
+  <Content />
+</BaseLayout>
