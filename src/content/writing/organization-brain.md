@@ -157,11 +157,27 @@ Every service needs one home in the wiki, and teams argue about it. We use one p
 
 ### 6. Staying fresh at scale
 
-A wiki that's out of date is worse than no wiki, because people trust it. Our first answer was to keep docs next to code: when an engineer changes code, a docs skill proposes the doc change in the same pull request, and a person reviews both together. That gives two promises at once: **fresh**, because the docs change with the code, and **true**, because a person checks them where the change happens.
+A wiki that's out of date is worse than no wiki, because people trust it. And the more AI workflows read the wiki before they act, the more an outdated page costs: it no longer leads to just a wrong answer, but to a wrong plan.
 
-<!-- visual: freshness-loop | The freshness loop: code change, docs change in the same pull request, a person reviews both, merge, transport to raw, the curator updates the wiki. -->
+The wiki itself stays current easily: transports copy whatever changed in the sources, and a scheduled curator run folds it in. The hard part is upstream, **keeping each service's own docs up to date with its code.** We see two ways to do it, and they make different trade-offs.
 
-We also learned the limit of that approach. A reminder that only warns doesn't change behavior: most feature pull requests still shipped without a docs change. Per-repository docs edits also collide when many changes land in parallel. So our next step is a central pipeline that updates the docs from merged changes, instead of asking every engineer to remember. Downstream of all of it, a scheduled curator run picks up whatever changed and folds it into the wiki.
+**Option A: docs change inside the pull request.** When an engineer changes code, a docs skill proposes the matching doc change in the same pull request, either run by the engineer or by a bot in CI. A person reviews code and docs together, and a CI check makes sure the docs step happened: first as a warning, later as a required check that blocks the merge.
+
+- It gives two promises at once: **fresh**, because the docs change with the code, and **true**, because a person checks them where the change happens.
+- But it depends on a step in every pull request. Our warning-only check taught us that a reminder doesn't change behavior: most feature pull requests still merged without a docs change. Making it block merges works, but adds friction exactly where AI tooling is supposed to remove it.
+- Every pull request now edits shared docs files, so parallel pull requests, by people or by agents, start to collide on them.
+- And every change to *what* the docs capture becomes a rollout: a new skill version that every team has to run, in every repository.
+
+**Option B: an autonomous docs pipeline.** A central process, outside any pull request, picks up what merged, runs the same docs skill on the change, checks the output with scripts, and publishes the updated docs to the store the wiki reads from.
+
+- Nothing to run and nothing blocking for engineers. Every repository is covered, including the ones with no CI at all.
+- Docs never sit inside a pull request, so parallel work never collides on them.
+- The structure of the docs is controlled in one place. A change reaches every repository on the next run, and two structures can be A/B tested to see which gives better answers.
+- The trade-off is review. No person approves generated docs before they're published, so the safeguards move elsewhere: scripted checks that block bad output, a regular digest of what changed for each team, an easy "this is wrong" path, and human-written pages (ownership, business rules) that stay in the repository and are never overwritten.
+
+<!-- visual: freshness-options | Two loops side by side. A: code change, docs change in the same pull request, a CI check, a person reviews both, merge. B: merges flow into a central pipeline that updates, checks and publishes the docs, with no step in the pull request. Both end at the docs store, the transport and the curator. -->
+
+We started with option A, and it's what got the first services documented. Option B is the direction we're evaluating now, starting with a small pilot, because it removes the manual step instead of enforcing it. The idea behind it travels well beyond docs: **keep a shared, derived artifact out of the pull request, and produce it centrally from what merged.** The same pattern fits changelogs, API catalogs and context files for agents.
 
 ### 7. Getting engineers to care
 
@@ -200,7 +216,7 @@ That last example taught us the most valuable thing the brain does. Each reposit
 
 - **Check the code before you describe the design.** We once documented state fields that existed in the files but that no code used, and a later run wiped them.
 - **Let scripts decide state.** Every time we let the AI decide whether something was done, it eventually got it wrong. Every time we moved a decision into code, the problem went away.
-- **A warning is not a mechanism.** Reminders don't change behavior; pipelines do.
+- **A warning is not a mechanism.** Reminders don't change behavior. Either enforce the step, or remove the need for it.
 - **Generated docs must be checked like code.** Fluent text is not correct text.
 - **Name things precisely.** "Workflow" meant three different things in our first deck: a CI job, an AI skill chain and a scheduled routine. Say which one you mean.
 - **Small mistakes break the plumbing.** One service published its docs on pushes to `main` while its default branch was `master`, so its docs never arrived. Test the whole path, not just the parts.
