@@ -17,7 +17,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, path, mdPath, ogImage, type = 'website', published, updated, tags = [], jsonLd = [], noindex = false } = Astro.props;
-const fullTitle = path === '/' ? `${SITE.title}: ${SITE.tagline}` : `${title} | ${SITE.title}`;
+const fullTitle = path === '/' ? `${SITE.title} by ${SITE.byline}: ${SITE.tagline}` : `${title} | ${SITE.title}`;
 const url = absolute(path);
 const image = absolute(ogImage);
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, url: SITE.url, inLanguage: SITE.lang };

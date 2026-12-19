@@ -1,15 +1,21 @@
 ---
+import Logo from './Logo.astro';
 import { SITE } from '../site.config';
 import { liveSections } from '../lib/content';
 const sections = await liveSections();
+const here = Astro.url.pathname;
 ---
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">{SITE.title}</a>
+  <div class="wrap wrap-wide">
+    <a class="brand" href="/" aria-label={`${SITE.title} by ${SITE.byline}, home`}>
+      <Logo size={22} />
+      <span class="brand-name">{SITE.title}</span>
+      <span class="brand-by">{SITE.byline.toLowerCase()}</span>
+    </a>
     <nav aria-label="Main">
       <ul>
-        {sections.map((s) => <li><a href={`/${s.id}`}>{s.label}</a></li>)}
-        <li><a href="/about">About</a></li>
+        {sections.map((s) => <li><a href={`/${s.id}`} aria-current={here.startsWith(`/${s.id}`) ? 'page' : undefined}>{s.label}</a></li>)}
+        <li><a href="/about" aria-current={here.startsWith('/about') ? 'page' : undefined}>About</a></li>
       </ul>
     </nav>
   </div>

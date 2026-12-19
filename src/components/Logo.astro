@@ -1,0 +1,16 @@
+---
+// The HoldOut mark (DESIGN.md): a 3x3 data grid shaped as an H. Side columns solid, the top and bottom
+// middle cells as ghost outlines (shown when large or on hover), the center cell lit: the held-out piece.
+interface Props { size?: number; ghosts?: boolean; class?: string }
+const { size = 22, ghosts = false, class: cls } = Astro.props;
+---
+<svg class:list={['logo', cls]} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <g class="logo-side">
+    <rect x="2" y="2" width="6" height="6" rx="1" /><rect x="2" y="9" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" />
+    <rect x="16" y="2" width="6" height="6" rx="1" /><rect x="16" y="9" width="6" height="6" rx="1" /><rect x="16" y="16" width="6" height="6" rx="1" />
+  </g>
+  <g class:list={['logo-ghost', { always: ghosts }]}>
+    <rect x="9" y="2" width="6" height="6" rx="1" /><rect x="9" y="16" width="6" height="6" rx="1" />
+  </g>
+  <rect class="logo-cell" x="9" y="9" width="6" height="6" rx="1" />
+</svg>

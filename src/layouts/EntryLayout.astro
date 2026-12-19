@@ -54,8 +54,10 @@ const crumbs = {
     {hasToc && (
       <nav class="toc" aria-label="On this page">
         <details open>
-          <summary>On this page</summary>
-          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          <summary><span>On this page</span> <span class="toc-pct" aria-hidden="true">0%</span></summary>
+          <div class="toc-rail"><span class="toc-fill"></span>
+            <ol>{toc.map((h, i) => <li><a href={`#${h.slug}`}><span class="toc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="toc-text">{h.text}</span></a></li>)}</ol>
+          </div>
         </details>
       </nav>
     )}
@@ -92,7 +94,11 @@ const crumbs = {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         links.forEach((a) => a.removeAttribute('aria-current'));
-        links.get(e.target.id)?.setAttribute('aria-current', 'location');
+        const a = links.get(e.target.id);
+        a?.setAttribute('aria-current', 'location');
+        const fill = document.querySelector<HTMLElement>('.toc-fill');
+        const li = a?.parentElement;
+        if (fill && li) fill.style.height = `${li.offsetTop + li.offsetHeight}px`;
       }
     }, { rootMargin: '0px 0px -70% 0px' });
     document.querySelectorAll('article h2[id]').forEach((h) => observer.observe(h));
@@ -106,6 +112,8 @@ const crumbs = {
     const total = r.height - innerHeight;
     const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
     bar.style.transform = `scaleX(${p})`;
+    const pct = document.querySelector('.toc-pct');
+    if (pct) pct.textContent = `${Math.round(p * 100)}%`;
   };
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
