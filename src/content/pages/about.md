@@ -1,9 +1,9 @@
 ---
 title: "About"
-description: "Aviv Ohayon is an AI Enablement engineer in Tel Aviv who builds AI-native infrastructure: organizational context for AI tools and measured AI workflows."
+description: "Aviv Ohayon is an AI Solutions Software Engineer with a backend background, building organizational context for AI tools and measured AI workflows."
 ---
 
-I'm Aviv, an engineer based in Tel Aviv. I started as a backend engineer, and today I work in AI enablement at Lendbuzz: I build the infrastructure that lets AI tools do real engineering work inside a real company.
+I'm Aviv, an AI Solutions Software Engineer based in Tel Aviv, with a backend background. At Lendbuzz I build the infrastructure that lets AI tools do real engineering work inside a real company.
 
 Two questions drive most of what I write here:
 

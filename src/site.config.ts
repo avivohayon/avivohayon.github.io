@@ -9,7 +9,7 @@ export const SITE = {
   locale: 'en_US',
   author: {
     name: 'Aviv Ohayon',
-    jobTitle: 'AI Enablement Engineer',
+    jobTitle: 'AI Solutions Software Engineer',
     url: 'https://avivohayon.dev/about',
     sameAs: ['https://www.linkedin.com/in/aviv-ohayon-197993200/', 'https://github.com/avivohayon'],
   },
