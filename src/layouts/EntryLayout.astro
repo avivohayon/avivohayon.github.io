@@ -115,6 +115,29 @@ const crumbs = {
     const pct = document.querySelector('.toc-pct');
     if (pct) pct.textContent = `${Math.round(p * 100)}%`;
   };
+  // Visuals draw in when they scroll into view (rich motion only; reduced motion shows them at once).
+  const animate = document.documentElement.dataset.motion === 'rich' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (animate && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    }), { threshold: 0.25 });
+    document.querySelectorAll('.visual').forEach((v) => { v.classList.add('visual-anim'); seen.observe(v); });
+  }
+
+  // The relation graph: select a page to see its type, tags and neighbors.
+  document.querySelectorAll<SVGGElement>('.v-gnode').forEach((node) => {
+    const fig = node.closest('.visual');
+    const info = fig?.querySelector('.graph-info');
+    const pick = () => {
+      const id = node.dataset.id!;
+      fig?.querySelectorAll('.v-gnode').forEach((n) => n.classList.toggle('is-on', n === node));
+      fig?.querySelectorAll<SVGLineElement>('.v-link').forEach((l) => l.classList.toggle('is-on', l.dataset.a === id || l.dataset.b === id));
+      if (info) info.innerHTML = `<strong>${node.dataset.label}</strong> <span class="chip">${node.dataset.type}</span> <span class="graph-tags">tags: ${node.dataset.tags}</span><br>Links to: ${node.dataset.nb}`;
+    };
+    node.addEventListener('click', pick);
+    node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+
   // Copy buttons on code blocks.
   document.querySelectorAll<HTMLButtonElement>('.code-copy').forEach((btn) => {
     btn.addEventListener('click', async () => {

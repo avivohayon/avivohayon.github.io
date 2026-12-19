@@ -1,9 +1,12 @@
 // Post-processes an entry's rendered HTML (see docs/article-standard.md):
 // - section links on every h2/h3 that has an id,
 // - tables wrapped so they scroll sideways on phones instead of squeezing,
-// - visual placeholders (<!-- visual: id | what it shows -->) shown as boxes while drafting,
+// - visual placeholders (<!-- visual: id | what it shows -->) replaced by the drawn visual from src/visuals,
+//   or shown as a box while that visual isn't drawn yet,
 // - callouts: a quote that starts with [!NOTE], [!IDEA], [!ME] or [!TRAP] becomes a styled box,
 // - code blocks get a header with the language and a copy button.
+import { renderVisual } from '../visuals';
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const VISUAL_PLACEHOLDER = /<!--\s*visual:\s*([a-z0-9-]+)\s*\|\s*([\s\S]*?)\s*-->/g;
@@ -37,6 +40,6 @@ export function enhanceEntryHtml(html: string): string {
       callout(type, `<p>${rest.trim()}`))
     .replace(/<pre class="astro-code([^"]*)"([^>]*?)data-language="([^"]*)"([^>]*)>([\s\S]*?)<\/pre>/g, (_m, cls, a, lang, b, code) =>
       `<figure class="code-block"><figcaption class="code-head"><span class="code-lang">${esc(lang)}</span><button type="button" class="code-copy">Copy</button></figcaption><pre class="astro-code${cls}"${a}data-language="${lang}"${b}>${code}</pre></figure>`)
-    .replace(VISUAL_PLACEHOLDER, (_m, id, what) =>
+    .replace(VISUAL_PLACEHOLDER, (_m, id, what) => renderVisual(id) ??
       `<figure class="visual-slot" data-visual="${esc(id)}"><figcaption><strong>Visual to design:</strong> ${esc(what)}</figcaption></figure>`);
 }

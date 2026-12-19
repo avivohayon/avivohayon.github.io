@@ -258,3 +258,71 @@ article mark { background: none; color: var(--color-text); box-shadow: inset 0 -
 .code-copy { font: inherit; color: var(--color-muted); background: transparent; border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); padding: 0.1rem 0.6rem; cursor: pointer; transition: border-color var(--motion-fast), color var(--motion-fast); }
 .code-copy:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .code-block pre { margin: 0; border: 0; border-radius: 0; background: transparent !important; font-size: 0.875rem; }
+
+/* ---------- Article visuals (src/visuals, DESIGN.md "Visuals") ---------- */
+/* One meaning per color everywhere: grey-blue = script or check, aqua = AI step, lilac = person, deep = data, amber = problem. */
+.visual { margin: var(--space-xl) 0; }
+.visual-art { padding: var(--space-lg); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-deep); overflow-x: auto; }
+.visual-art svg { display: block; width: 100%; height: auto; min-width: 600px; }
+.visual figcaption { margin-top: var(--space-sm); font-size: var(--size-small); color: var(--color-faint); }
+.v text { fill: var(--color-body); }
+.v .v-t { font-family: var(--font-sans); font-size: 13px; font-weight: 500; fill: var(--color-text); }
+.v .v-small { font-size: 12px; font-weight: 400; fill: var(--color-body); }
+.v .v-s { font-family: var(--font-mono); font-size: 10.5px; fill: var(--color-faint); }
+.v .v-h { font-family: var(--font-sans); font-size: 15px; font-weight: 600; fill: var(--color-text); }
+.v .v-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; fill: var(--color-accent); }
+.v rect, .v circle, .v path { stroke-width: 1.4; }
+.v .v-plain rect, .v .v-plain path, .v .v-plain circle { fill: var(--color-surface); stroke: var(--color-line-strong); }
+.v .v-code rect, .v .v-code path, .v .v-code circle { fill: var(--color-surface); stroke: var(--color-dev); }
+.v .v-ai rect, .v .v-ai path, .v .v-ai circle { fill: var(--color-idea-soft); stroke: var(--color-accent); }
+.v .v-human rect, .v .v-human path, .v .v-human circle { fill: var(--color-me-soft); stroke: var(--color-lilac); }
+.v .v-store rect, .v .v-store path, .v .v-store circle { fill: var(--color-bg); stroke: var(--color-line-strong); }
+.v .v-warn rect, .v .v-warn path, .v .v-warn circle { fill: var(--color-trap-soft); stroke: var(--color-amber); }
+.v .v-badge text { fill: var(--color-text); font-weight: 500; }
+.v .v-panel rect { fill: none; stroke: var(--color-line); }
+[data-optional] rect { stroke-dasharray: 4 3; }
+.v .v-edge { fill: none; stroke: var(--color-faint); }
+.v .v-edge-x { stroke: var(--color-accent); }
+.v .v-dash { stroke-dasharray: 4 4; }
+.v .v-ah { fill: var(--color-faint); }
+.v .v-ah-x { fill: var(--color-accent); }
+.v .v-elabel { fill: var(--color-muted); }
+.v .v-chunk { fill: var(--color-surface); stroke: var(--color-dev); stroke-dasharray: 3 2; }
+.v .v-ghostpage { fill: none; stroke: var(--color-line); }
+.v .v-svc { fill: var(--color-surface); stroke: var(--color-dev); }
+.v .v-dot { fill: var(--color-lilac); stroke: none; }
+.v .v-seam { fill: var(--color-trap-soft); stroke: var(--color-amber); stroke-dasharray: 3 3; }
+.v .v-warn-t { fill: var(--color-amber); }
+.v .v-axis { fill: none; stroke: var(--color-line-strong); }
+.v .v-line { fill: none; stroke-width: 3; stroke-linecap: round; }
+.v .v-line-dev { stroke: var(--color-dev); }
+.v .v-line-x { stroke: var(--color-accent); }
+.v .v-lab-dev { fill: var(--color-dev); }
+.v .v-lab-x { fill: var(--color-accent); }
+.v .v-gapline { fill: none; stroke: var(--color-amber); }
+.v .v-set { fill-opacity: 0.08; stroke-width: 2; }
+.v .v-set-a { fill: var(--color-dev); stroke: var(--color-dev); }
+.v .v-set-b { fill: var(--color-accent); stroke: var(--color-accent); }
+.v .v-bar { fill: var(--color-dev); stroke: none; }
+.v .v-bar-x { fill: var(--color-accent); }
+.v .v-fence { fill: none; stroke: var(--color-accent); stroke-dasharray: 6 5; }
+.v .v-legend text { fill: var(--color-faint); }
+.v .v-link { stroke: var(--color-line-strong); stroke-width: 1.4; transition: stroke var(--motion-fast); }
+.v .v-link.is-on { stroke: var(--color-accent); stroke-width: 2; }
+.v .v-gnode { cursor: pointer; outline: none; }
+.v .v-gnode text { paint-order: stroke; stroke: var(--color-deep); stroke-width: 5px; stroke-linejoin: round; }
+.v .v-gnode circle { transition: r var(--motion-fast); }
+.v .v-gnode:hover circle, .v .v-gnode:focus-visible circle, .v .v-gnode.is-on circle { r: 15; stroke-width: 2.4; }
+.v .v-gnode.is-on text, .v .v-gnode:focus-visible text { fill: var(--color-text); }
+.graph-info { margin: var(--space-sm) 0 0; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--size-small); color: var(--color-muted); min-height: 3.4rem; }
+.graph-info strong { color: var(--color-text); }
+.graph-tags { font-family: var(--font-mono); font-size: var(--size-xs); color: var(--color-faint); }
+
+/* Draw-in: pieces fade up in reading order, lines draw themselves (added by script only when motion is rich). */
+.visual-anim .v-node { opacity: 0; transform: translateY(6px); transform-box: fill-box; transition: opacity 500ms var(--motion-ease), transform 500ms var(--motion-ease); transition-delay: min(calc(var(--i, 0) * 45ms), 1.4s); }
+.visual-anim .v-edge, .visual-anim .v-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--motion-ease); transition-delay: min(calc(var(--i, 0) * 45ms), 1.4s); }
+.visual-anim .v-dash { stroke-dasharray: none; }
+.visual-anim.in .v-node { opacity: 1; transform: none; }
+.visual-anim.in .v-edge, .visual-anim.in .v-line { stroke-dashoffset: 0; }
+.visual-anim.in .v-dash { stroke-dasharray: 4 4; }
+[data-visual="gradual-discovery"].visual-anim .v-node { transition-delay: calc(var(--i, 0) * 120ms); }

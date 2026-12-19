@@ -45,6 +45,14 @@ Readers should: (0) like it and read easily, because nothing is over-coloured an
 - **Callouts** (`> [!NOTE]`, `[!IDEA]`, `[!ME]`, `[!TRAP]`): an icon, a mono label, a tinted background and a border, in periwinkle, aqua, lilac and amber. Amber is used for traps only.
 - **Code blocks:** the HoldOut code theme (`src/design/code-theme.mjs`: lilac keywords, aqua strings, periwinkle functions, amber numbers), a header with the language and a copy button.
 
+## Visuals
+
+- Diagrams and charts are inline SVG drawn in code (`src/visuals`), so they're sharp, light, themeable and accessible.
+- **One color meaning everywhere:** grey-blue outline = a script or check, aqua = an AI step, lilac = a person, deep navy = data at rest, amber = a problem or trap. Arrows are faint grey, and aqua where the main path matters.
+- Labels in Geist, small notes in Geist Mono. Each visual sits in a deep navy frame with a caption under it.
+- Rich motion: boxes fade up in reading order and arrows draw themselves when a visual scrolls into view. The relation graph is interactive: select a page to see its type, tags and links.
+- On phones a visual keeps its size and scrolls sideways inside its frame.
+
 ## Motion
 
 - One switch, `MOTION` in `src/design/tokens.ts`: `'rich'` (now), `'subtle'` or `'still'`.

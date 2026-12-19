@@ -17,8 +17,8 @@ describe('enhanceEntryHtml', () => {
   });
 
   it('turns a visual placeholder into a visible, escaped box', () => {
-    const out = enhanceEntryHtml('<!-- visual: rag-vs-wiki | RAG <vs> wiki -->');
-    expect(out).toContain('<figure class="visual-slot" data-visual="rag-vs-wiki">');
+    const out = enhanceEntryHtml('<!-- visual: not-drawn-yet | RAG <vs> wiki -->');
+    expect(out).toContain('<figure class="visual-slot" data-visual="not-drawn-yet">');
     expect(out).toContain('RAG &lt;vs&gt; wiki');
   });
 
