@@ -1,15 +1,89 @@
 ---
+// The About page (DESIGN.md, "About"): hero with the framed photo, the intro, how I work, the path so far,
+// why HoldOut, and links. Facts live in src/content/pages/about.md, so the Markdown twin carries them too.
+import { existsSync } from 'node:fs';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../site.config';
+import Logo from '../components/Logo.astro';
+import { SITE, WHY_HOLDOUT } from '../site.config';
 const about = (await getEntry('pages', 'about'))!;
+const d = about.data;
 const { Content } = await render(about);
+// The photo shows only once the file is in public/; until then the frame holds the logo.
+const hasPhoto = !!d.photo && existsSync(`public${d.photo}`);
 const person = {
   '@context': 'https://schema.org', '@type': 'ProfilePage',
   mainEntity: { '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.jobTitle, url: SITE.author.url, sameAs: SITE.author.sameAs },
 };
 ---
-<BaseLayout title={about.data.title} description={about.data.description} path="/about" mdPath="/about.md" ogImage="/og/site.png" jsonLd={[person]}>
-  <h1>{about.data.title}</h1>
-  <Content />
+<BaseLayout title={d.title} description={d.description} path="/about" mdPath="/about.md" ogImage="/og/site.png" jsonLd={[person]} wide>
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="about-intro">
+      <p class="label">About · {SITE.byline}</p>
+      <h1 id="about-title">Hi, I'm <span class="title-ink">Aviv</span>.</h1>
+      <p class="lead">I build AI solutions for real engineering work, and I write about what it takes: context, workflows, defining and measuring success, and where technology is heading.</p>
+      <ul class="chips about-facts">
+        <li>Tel Aviv</li><li>AI Solutions Software Engineer</li><li>Backend background</li>
+      </ul>
+    </div>
+    <figure class="portrait-frame">
+      <div class="portrait-photo">
+        {hasPhoto
+          ? <img src={d.photo} alt={d.photoAlt ?? SITE.byline} width="640" height="640" loading="eager" decoding="async" />
+          : <div class="portrait-empty"><Logo size={88} ghosts /><span>photo coming soon</span></div>}
+        <span class="portrait-grid" aria-hidden="true"></span>
+        <span class="portrait-cell" aria-hidden="true"></span>
+      </div>
+      <figcaption>fig. 1 · the author, held out</figcaption>
+    </figure>
+  </section>
+
+  <div class="about-body">
+    <div class="about-prose"><Content /></div>
+
+    {d.principles && (
+      <section class="about-section" aria-labelledby="how-i-work">
+        <div class="section-head"><p class="label" id="how-i-work">How I work</p></div>
+        <ol class="principles">
+          {d.principles.map((p, i) => (
+            <li class="card principle">
+              <span class="theme-num">{String(i + 1).padStart(2, '0')}</span>
+              <h2 class="principle-title">{p.title}</h2>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {d.path && (
+      <section class="about-section" aria-labelledby="the-path">
+        <div class="section-head"><p class="label" id="the-path">The path so far</p></div>
+        <ol class="path">
+          {d.path.map((p) => (
+            <li class:list={['path-step', { 'is-now': p.now }]}>
+              <span class="path-dot" aria-hidden="true"></span>
+              <h2 class="path-title">{p.title}{p.now && <span class="draft-badge">now</span>}</h2>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section class="about-section why-holdout" aria-labelledby="why-holdout">
+      <Logo size={120} ghosts class="why-logo" />
+      <div>
+        <p class="label" id="why-holdout">Why HoldOut</p>
+        <p class="lead">{WHY_HOLDOUT}</p>
+      </div>
+    </section>
+
+    {d.links && (
+      <section class="about-section about-links" aria-label="Elsewhere">
+        <a class="button button-primary" href="/writing">Read the writing</a>
+        {d.links.map((l) => <a class="button" href={l.href} rel="me noopener">{l.label} ↗</a>)}
+      </section>
+    )}
+  </div>
 </BaseLayout>

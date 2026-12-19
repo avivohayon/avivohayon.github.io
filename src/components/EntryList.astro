@@ -1,18 +1,20 @@
 ---
 import { entryPath, formatDate, readingMinutes, type Entry } from '../lib/content';
-interface Props { section: string; entries: Entry[]; headingLevel?: 2 | 3 }
-const { section, entries, headingLevel = 2 } = Astro.props;
-const H = `h${headingLevel}`;
+interface Props { section: string; entries: Entry[]; headingLevel?: 2 | 3; variant?: 'list' | 'cards' }
+const { section, entries, headingLevel = 2, variant = 'list' } = Astro.props;
 ---
-<ul class="entry-list">
+<ul class:list={['entry-list', { 'entry-cards': variant === 'cards' }]}>
   {entries.map((e) => (
-    <li>
+    <li class="entry">
       <p class="meta">
         <time datetime={e.data.published.toISOString()}>{formatDate(e.data.published)}</time> · {readingMinutes(e.body)} min read
         {e.data.draft && <span class="draft-badge">draft</span>}
       </p>
-      <H><a href={entryPath(section, e.id)}>{e.data.title}</a></H>
-      <p>{e.data.description}</p>
+      {headingLevel === 3
+        ? <h3 class="entry-title"><a href={entryPath(section, e.id)}>{e.data.title}</a></h3>
+        : <h2 class="entry-title"><a href={entryPath(section, e.id)}>{e.data.title}</a></h2>}
+      <p class="entry-desc">{e.data.description}</p>
+      <ul class="chips">{e.data.tags.slice(0, 3).map((t) => <li>#{t}</li>)}</ul>
     </li>
   ))}
 </ul>

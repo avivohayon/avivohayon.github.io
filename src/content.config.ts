@@ -35,10 +35,23 @@ export const collections = {
   }),
   projects: defineCollection({
     loader: loaderFor('projects'),
-    schema: common.extend({ repo: z.url().optional(), stack: z.array(z.string()).default([]) }),
+    schema: common.extend({
+      repo: z.url().optional(),
+      stack: z.array(z.string()).default([]),
+      video: z.string().regex(/^[\w-]{11}$/, 'a YouTube video id').optional(), // shown as a privacy-friendly embed
+    }),
   }),
   pages: defineCollection({
     loader: glob({ base: './src/content/pages', pattern: '*.{md,mdx}' }),
-    schema: z.object({ title: z.string(), description: z.string().min(70).max(160) }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string().min(70).max(160),
+      // About page extras (optional): the photo, how I work, the path so far, links.
+      photo: z.string().optional(),
+      photoAlt: z.string().optional(),
+      principles: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
+      path: z.array(z.object({ title: z.string(), text: z.string(), now: z.boolean().optional() })).optional(),
+      links: z.array(z.object({ label: z.string(), href: z.url() })).optional(),
+    }),
   }),
 };

@@ -21,6 +21,14 @@ The rules every article and artifact on this site follows. This file is the sing
 - **Table of contents.** Every article with three or more sections gets an "On this page" list: sticky beside the text on wide screens, a collapsible menu at the top on phones. It highlights the section being read. **[checked]**
 - **Section links.** Every `##` and `###` heading has an id and a link icon, so any section can be shared as `page#section`. **[checked]**
 - **Reading progress** bar at the top, and a **back to top** link at the end. **[checked]**
+- **Callouts** set a sentence apart from the text. Start a quote with one of four markers, the same syntax GitHub uses:
+  - `> [!NOTE]` background or a definition (periwinkle),
+  - `> [!IDEA]` the key idea of a section (aqua),
+  - `> [!ME]` a personal "I" moment or opinion (lilac),
+  - `> [!TRAP]` a mistake or trap to avoid (amber).
+  Use at most one or two per section, or they stop standing out. **[checked]**
+- **Code** goes in fenced blocks with a language (```` ```python ````). The page highlights it in the site's colors and adds a header with the language and a copy button. **[checked]**
+- **Headings carry color and numbers:** `##` sections open with a line and a small number above them that matches the table of contents; `###` are lilac; the title fades from soft aqua to soft violet. Don't number headings by hand.
 - **Short sections.** A screen or two of text per section. Split anything longer with `###` headings.
 
 ## 3. Visuals
@@ -28,6 +36,7 @@ The rules every article and artifact on this site follows. This file is the sing
 - **Every key idea gets a visual.** As a rule of thumb: a diagram for each system or flow, a chart for each comparison over numbers, a table only for short side-by-side facts. A long article without visuals isn't finished.
 - **Kinds we use:** flows and pipelines, architecture and relation graphs, before/after comparisons, charts, step-by-step animations, short videos, and screenshots of real (public-safe) output.
 - **Placeholders while drafting.** Where a visual will go, write `<!-- visual: <id> | <what it shows> -->` on its own line. In `npm run dev` it renders as a visible "visual goes here" box; the Markdown twin and agents don't see it.
+- **Drawing a visual.** Add it to `src/visuals/index.ts` under the placeholder's id, built with the toolkit in `src/visuals/kit.ts`. The page swaps the placeholder for the drawing. Use the shared color meaning: grey-blue = script or check, aqua = AI step, lilac = a person, deep = data, amber = a problem. Give it a title, a description and a one-line caption that says the takeaway. Names in diagrams are made up. Visuals animate with the **Cascade Draw** type by default (DESIGN.md, "Animation types"). **[checked: every placeholder has a drawing; every drawing has a title, description and caption and no literal colors]**
 - **A published article has no placeholders left.** **[checked: the build test fails]**
 - **Every visual is accessible.** Alt text or a caption that says what it shows, readable text in diagrams, and motion that stops under `prefers-reduced-motion`. **[checked: alt text]**
 - **Every visual uses the design tokens.** No color or font is written outside `src/design`. **[checked: `npm run check`]**

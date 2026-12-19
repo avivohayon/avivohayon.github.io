@@ -1,12 +1,11 @@
 # Dependency and GitHub Actions updates.
-# Paused until launch (open-pull-requests-limit: 0) so all work lands in one pull request.
-# At launch, set both limits back to 5 to get weekly update PRs.
+# Weekly update PRs, resumed at launch.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 5
     groups:
       astro: { patterns: ["astro", "@astrojs/*"] }
     ignore:
@@ -16,4 +15,4 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 5

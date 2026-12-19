@@ -1,23 +1,87 @@
 ---
+// Landing page (DESIGN.md, "editorial"): hero, featured writing, themes, selected projects, About teaser.
+// Each section shows only when it has published content.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryList from '../components/EntryList.astro';
-import { SITE } from '../site.config';
-import { liveSections } from '../lib/content';
-const sections = await liveSections();
+import Logo from '../components/Logo.astro';
+import { SITE, THEMES } from '../site.config';
+import { getPublished, allTags, entryPath } from '../lib/content';
+const writing = (await getPublished('writing')).slice(0, 3);
+const projects = (await getPublished('projects')).slice(0, 3);
+const tags = new Set((await allTags()).keys());
+const themes = THEMES.map((t) => ({ ...t, live: tags.has(t.tag) }));
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.jobTitle,
   url: SITE.url, sameAs: SITE.author.sameAs,
 };
 ---
-<BaseLayout title={SITE.title} description={SITE.description} path="/" mdPath="/index.md" ogImage="/og/site.png" jsonLd={[person]}>
-  <h1>{SITE.title}</h1>
-  <p class="muted">{SITE.tagline}</p>
-  <p>I build AI-native infrastructure: the context that AI tools need to understand an organization, and the
-    measurement that makes AI workflows get better on purpose. <a href="/about">More about me</a>.</p>
-  {sections.map((s) => (
-    <section>
-      <h2><a href={`/${s.id}`}>{s.label}</a></h2>
-      <EntryList section={s.id} entries={s.entries.slice(0, 3)} headingLevel={3} />
+<BaseLayout title={SITE.title} description={SITE.description} path="/" mdPath="/index.md" ogImage="/og/site.png" jsonLd={[person]} wide>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="label">{SITE.title} · {SITE.tagline}</p>
+      <h1 id="hero-title">Building what comes next.</h1>
+      <p class="lead">I'm {SITE.byline.split(' ')[0]}. I build AI solutions for real engineering work, and I write about what it takes: the context AI needs, the workflows that use it, how we define and measure success, and where technology is heading next.</p>
+      <p class="hero-actions">
+        {writing.length > 0 && <a class="button button-primary" href="/writing">Read the writing</a>}
+        <a class="button" href="/about">About me</a>
+      </p>
+    </div>
+    <figure class="hero-curves" aria-hidden="true">
+      <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+        <path pathLength="1" class="curve curve-dev" d="M10 250 C150 230 260 140 590 20" />
+        <path pathLength="1" class="curve curve-holdout" d="M10 250 C150 225 270 175 590 150" />
+      </svg>
+      <span class="curve-label curve-label-dev">dev</span>
+      <span class="curve-label curve-label-holdout">holdout</span>
+    </figure>
+  </section>
+
+  {writing.length > 0 && (
+    <section class="home-section" aria-labelledby="featured">
+      <div class="section-head"><p class="label" id="featured">Featured writing</p><a class="more" href="/writing">All writing →</a></div>
+      <EntryList section="writing" entries={writing} headingLevel={2} variant="cards" />
     </section>
-  ))}
+  )}
+
+  {(
+    <section class="home-section" aria-labelledby="themes">
+      <div class="section-head"><p class="label" id="themes">What I work on</p></div>
+      <ul class="theme-grid">
+        {themes.map((t, i) => (
+          <li class="card theme">
+            <span class="theme-num">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="theme-title">{t.live ? <a href={`/tags/${t.tag}`}>{t.title}</a> : t.title}</h2>
+            <p>{t.blurb}</p>
+            {t.live && <span class="chip">#{t.tag}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {projects.length > 0 && (
+    <section class="home-section" aria-labelledby="projects">
+      <div class="section-head"><p class="label" id="projects">Selected projects</p><a class="more" href="/projects">All projects →</a></div>
+      <ul class="project-grid">
+        {projects.map((p) => (
+          <li class="card project">
+            <div class="project-cover" aria-hidden="true"><Logo size={40} ghosts /></div>
+            <h2 class="project-title"><a href={entryPath('projects', p.id)}>{p.data.title}</a></h2>
+            <p>{p.data.description}</p>
+            {p.data.draft && <span class="draft-badge">draft</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="home-section about-teaser" aria-labelledby="about-teaser">
+    <div class="portrait" aria-hidden="true"><Logo size={64} ghosts /></div>
+    <div>
+      <p class="label" id="about-teaser">About</p>
+      <p class="lead">I'm {SITE.author.name}, an {SITE.author.jobTitle} with a backend background. I build the infrastructure that lets AI tools do real engineering work.</p>
+      <a class="more" href="/about">More about me →</a>
+    </div>
+  </section>
 </BaseLayout>

@@ -3,7 +3,7 @@ title: "An organization's brain: the context every AI tool needs"
 description: "Every AI tool is only as good as the context it gets. How we built a curated, LLM-maintained wiki that any AI workflow can plug into, inside a large company."
 tags: [context-engineering, llm-wiki, knowledge-base, ai-agents, okf]
 published: 2026-12-19
-draft: true
+draft: false
 ---
 
 ## The short version
@@ -98,7 +98,10 @@ That last point became our most important design rule: **code owns state, AI own
 
 <!-- visual: knowledge-compiler | The compiler pipeline: raw sources, the deterministic tool (fingerprints, work list), the AI curator writes pages, checks, a review pull request, the wiki. Code steps and AI steps in different colors. -->
 
-The AI does only what needs judgment: reading a source, deciding which page it belongs to, and writing or extending that page. If the code and the AI disagree about state, the code wins.
+The AI does only what needs judgment: reading a source, deciding which page it belongs to, and writing or extending that page.
+
+> [!IDEA]
+> Code owns state, AI owns prose. If the code and the AI disagree about state, the code wins.
 
 A curated page is a synthesis, not a copy. A raw note is one of several sources for a page, and each later source adds a sentence, updates a tag or adds a link. The curated pages are the *map*, short and connected. The raw files are the *territory*, long and complete, kept for the rare question the map can't answer.
 
@@ -145,7 +148,10 @@ You can't ask a hundred services to move their docs into your wiki. So we didn't
 
 Most services had thin docs, or none. Asking a busy team to "please write docs" is how documentation projects die. So **we write the first draft**: skills generate a baseline from the code itself, and we open it as a pull request in the team's repository. Anything the agent couldn't know, such as an owner, an intent or a business rule, is left as an explicit `TODO(team)` instead of a guess. The team's job shrinks from "write docs" to "review a PR and answer a few questions".
 
-Honest gaps matter more than complete-looking pages. An early version of these generated docs confidently described endpoints that didn't exist in the code. We fixed the generators, regenerated the pull requests, and added a check that compares documented endpoints with the real ones.
+Honest gaps matter more than complete-looking pages.
+
+> [!TRAP]
+> An early version of these generated docs confidently described endpoints that didn't exist in the code. We fixed the generators, regenerated the pull requests, and added a check that compares documented endpoints with the real ones.
 
 ### 4. The monolith with many owners
 
