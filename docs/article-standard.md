@@ -28,7 +28,7 @@ The rules every article and artifact on this site follows. This file is the sing
   - `> [!TRAP]` a mistake or trap to avoid (amber).
   Use at most one or two per section, or they stop standing out. **[checked]**
 - **Code** goes in fenced blocks with a language (```` ```python ````). The page highlights it in the site's colors and adds a header with the language and a copy button. **[checked]**
-- **Headings carry color and numbers:** `##` sections are numbered to match the table of contents and shown in periwinkle; `###` in lilac; the title fades to ice blue. Don't number headings by hand.
+- **Headings carry color and numbers:** `##` sections open with a line and a small number above them that matches the table of contents; `###` are lilac; the title fades to ice blue. Don't number headings by hand.
 - **Short sections.** A screen or two of text per section. Split anything longer with `###` headings.
 
 ## 3. Visuals

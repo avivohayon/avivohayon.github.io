@@ -63,7 +63,7 @@ const crumbs = {
     )}
     <article id="top">
       <header>
-        <h1>{d.title}</h1>
+        <h1><span class="title-ink">{d.title}</span></h1>
         <p class="muted">{d.description}</p>
         <p class="meta">
           <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time> · <span class="reading-time">{minutes} min read</span>

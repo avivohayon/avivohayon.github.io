@@ -18,7 +18,8 @@ export const TOKENS = {
     ghost: '#5A6B88', // the logo's ghost cells
     // Article colors (DESIGN.md, "Articles"): a cool family that pops without competing with the accent.
     ice: '#9FE8FF', // the end of the article title's gradient
-    periwinkle: '#A8C7FF', // section headings (##), NOTE callouts
+    heading: '#CFE0FF', // section headings (##): brighter than body, a cool tint
+    periwinkle: '#A8C7FF', // NOTE callouts
     lilac: '#C9B8FF', // sub-headings (###), FROM ME callouts
     amber: '#FFC983', // TRAP callouts only
     noteSoft: 'rgba(168, 199, 255, 0.08)',
