@@ -12,3 +12,17 @@ This fixture paragraph exists so the test build has real body text to measure. I
 ## A second heading
 
 More words for reading time. ![A diagram of the fixture flow](/favicon.svg)
+
+## A third heading
+
+| Column | Meaning |
+|---|---|
+| One | A table row for the table wrapper check |
+
+### A subsection
+
+Text under a subsection.
+
+## A fourth heading
+
+The end of the fixture.

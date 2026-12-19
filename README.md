@@ -25,4 +25,6 @@ npm run dev        # http://localhost:4321, drafts visible
 
 Content lives in `src/content/<section>/` as Markdown or MDX: `writing`, `notes`, `talks`, `projects`. Every entry needs a title (≤ 60 characters), a description (70 to 160), tags, a published date and `draft: false` to ship. Drafts show only in `npm run dev`. The body starts at `##`: the page adds the title as its one `<h1>`.
 
+**Every article follows [docs/article-standard.md](docs/article-standard.md)**: message, structure, navigation, visuals and publishing rules. The build tests enforce the parts code can check, and the site's skills read it before they write or design anything.
+
 More: [docs/agent-readiness.md](docs/agent-readiness.md), [docs/public-safety.md](docs/public-safety.md), [DESIGN.md](DESIGN.md).
