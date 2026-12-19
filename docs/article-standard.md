@@ -21,6 +21,14 @@ The rules every article and artifact on this site follows. This file is the sing
 - **Table of contents.** Every article with three or more sections gets an "On this page" list: sticky beside the text on wide screens, a collapsible menu at the top on phones. It highlights the section being read. **[checked]**
 - **Section links.** Every `##` and `###` heading has an id and a link icon, so any section can be shared as `page#section`. **[checked]**
 - **Reading progress** bar at the top, and a **back to top** link at the end. **[checked]**
+- **Callouts** set a sentence apart from the text. Start a quote with one of four markers, the same syntax GitHub uses:
+  - `> [!NOTE]` background or a definition (periwinkle),
+  - `> [!IDEA]` the key idea of a section (aqua),
+  - `> [!ME]` a personal "I" moment or opinion (lilac),
+  - `> [!TRAP]` a mistake or trap to avoid (amber).
+  Use at most one or two per section, or they stop standing out. **[checked]**
+- **Code** goes in fenced blocks with a language (```` ```python ````). The page highlights it in the site's colors and adds a header with the language and a copy button. **[checked]**
+- **Headings carry color and numbers:** `##` sections are numbered to match the table of contents and shown in periwinkle; `###` in lilac; the title fades to ice blue. Don't number headings by hand.
 - **Short sections.** A screen or two of text per section. Split anything longer with `###` headings.
 
 ## 3. Visuals

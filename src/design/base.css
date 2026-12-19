@@ -121,7 +121,7 @@ blockquote { margin: var(--space-lg) 0; padding: 0 0 0 var(--space-md); border-l
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-bottom: var(--space-md); margin-bottom: var(--space-lg); border-bottom: 1px solid var(--color-line); }
 .more { font-family: var(--font-mono); font-size: var(--size-xs); color: var(--color-muted); letter-spacing: 0.04em; }
 .more:hover { color: var(--color-accent); }
-.theme-grid, .project-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.theme-grid, .project-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .theme-num { font-size: var(--size-xs); color: var(--color-accent); }
 .theme-title, .project-title { font-size: var(--size-h3); margin: var(--space-sm) 0; }
 .theme-title a, .project-title a { background: none; }
@@ -217,3 +217,30 @@ h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-vi
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .curve { stroke-dashoffset: 0 !important; }
 }
+
+/* ---------- Articles: heading colors, callouts, code (DESIGN.md, "Articles") ---------- */
+article > header h1 {
+  background: linear-gradient(90deg, var(--color-text) 30%, var(--color-ice));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+article { counter-reset: section; }
+article > h2 { color: var(--color-periwinkle); counter-increment: section; display: flex; gap: 0.75rem; align-items: baseline; }
+article > h2::before { content: counter(section, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--size-small); font-weight: 400; color: var(--color-accent); letter-spacing: 0.04em; }
+article > h3 { color: var(--color-lilac); }
+article mark { background: none; color: var(--color-text); box-shadow: inset 0 -2px 0 var(--color-accent); }
+
+.callout { display: flex; gap: 0.75rem; margin: var(--space-lg) 0; padding: var(--space-md) 1.1rem; border: 1px solid; border-radius: var(--radius-md); }
+.callout-icon { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout-body p { margin: 0 0 var(--space-sm); color: var(--color-body); }
+.callout-body p.callout-label { margin: 0.15rem 0 var(--space-xs); font-family: var(--font-mono); font-size: var(--size-xs); text-transform: uppercase; letter-spacing: 0.14em; color: inherit; }
+.callout-note { color: var(--color-periwinkle); background: var(--color-note-soft); border-color: var(--color-note-line); }
+.callout-idea { color: var(--color-accent); background: var(--color-idea-soft); border-color: var(--color-idea-line); }
+.callout-me { color: var(--color-lilac); background: var(--color-me-soft); border-color: var(--color-me-line); }
+.callout-trap { color: var(--color-amber); background: var(--color-trap-soft); border-color: var(--color-trap-line); }
+
+.code-block { margin: var(--space-lg) 0; border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-deep); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.9rem; border-bottom: 1px solid var(--color-line); font-family: var(--font-mono); font-size: var(--size-xs); color: var(--color-faint); text-transform: lowercase; }
+.code-copy { font: inherit; color: var(--color-muted); background: transparent; border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); padding: 0.1rem 0.6rem; cursor: pointer; transition: border-color var(--motion-fast), color var(--motion-fast); }
+.code-copy:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.code-block pre { margin: 0; border: 0; border-radius: 0; background: transparent !important; font-size: 0.875rem; }

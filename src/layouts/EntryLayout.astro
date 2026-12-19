@@ -115,6 +115,15 @@ const crumbs = {
     const pct = document.querySelector('.toc-pct');
     if (pct) pct.textContent = `${Math.round(p * 100)}%`;
   };
+  // Copy buttons on code blocks.
+  document.querySelectorAll<HTMLButtonElement>('.code-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.code-block')?.querySelector('pre')?.innerText ?? '';
+      try { await navigator.clipboard.writeText(code); btn.textContent = 'Copied'; } catch { btn.textContent = 'Press Ctrl+C'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
   update();

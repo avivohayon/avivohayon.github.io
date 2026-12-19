@@ -133,7 +133,8 @@ Clue reports are dated, committed records. They're never deleted, only marked wi
 
 ## From clues to proposals
 
-The rule at the center of the whole method: **whoever proposes never judges.**
+> [!IDEA]
+> The rule at the center of the whole method: **whoever proposes never judges.**
 
 The proposer is a separate optimizer agent with a narrow window:
 
@@ -159,7 +160,8 @@ Every proposal meets the same written decision rule, fixed before the first expe
 
 Each experiment ends with a verdict, *kept*, *rejected: luck*, *rejected: overfit*, *rejected: cost* or *rejected: other*, and a one-line note in the form "result, cause, lesson or next idea". The log is the memory the optimizer reads next time.
 
-Our best lesson came from a rejection. A simple confidence cutoff, hiding every finding the reviewer was less sure about, gave a big jump on dev. On the holdout it did almost nothing, and it threw away real bugs along the way. Without a locked holdout we would have shipped it and celebrated.
+> [!TRAP]
+> Our best lesson came from a rejection. A simple confidence cutoff, hiding every finding the reviewer was less sure about, gave a big jump on dev. On the holdout it did almost nothing, and it threw away real bugs along the way. Without a locked holdout we would have shipped it and celebrated.
 
 Cost is part of the rule, not an afterthought:
 

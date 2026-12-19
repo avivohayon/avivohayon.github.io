@@ -136,6 +136,9 @@ describe('article standard (docs/article-standard.md)', () => {
     const root = parse(read('writing/fixture-article.html'));
     expect(root.querySelector('nav.toc')).not.toBeNull();
     expect(root.querySelector('.table-wrap table')).not.toBeNull();
+    expect(root.querySelectorAll('aside.callout').length).toBe(2);
+    expect(root.querySelector('.code-block .code-copy')).not.toBeNull();
+    expect(root.querySelector('.code-block pre.astro-code')).not.toBeNull();
   });
 });
 

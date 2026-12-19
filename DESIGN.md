@@ -39,6 +39,12 @@ Readers should: (0) like it and read easily, because nothing is over-coloured an
 - **Contents list:** numbered sections in Geist Mono and a rail that fills in aqua as you read, with a live percentage. Sticky beside the article on wide screens, a collapsible card on phones.
 - **Hover language:** text goes grey to white; lines go dark to aqua; links get an aqua underline that grows from the left; cards light their border and lift slightly.
 
+## Articles
+
+- **Title** fades from white to ice blue (`--color-ice`). **`##` sections** are periwinkle with the aqua section number; **`###`** are lilac. Body text stays soft grey, so headings pop without glare.
+- **Callouts** (`> [!NOTE]`, `[!IDEA]`, `[!ME]`, `[!TRAP]`): an icon, a mono label, a tinted background and a border, in periwinkle, aqua, lilac and amber. Amber is used for traps only.
+- **Code blocks:** the HoldOut code theme (`src/design/code-theme.mjs`: lilac keywords, aqua strings, periwinkle functions, amber numbers), a header with the language and a copy button.
+
 ## Motion
 
 - One switch, `MOTION` in `src/design/tokens.ts`: `'rich'` (now), `'subtle'` or `'still'`.

@@ -26,3 +26,16 @@ Text under a subsection.
 ## A fourth heading
 
 The end of the fixture.
+
+> [!NOTE]
+> A note callout for the fixture.
+
+> [!TRAP]
+> A trap callout with **bold** text.
+
+> A plain quote stays a quote.
+
+```python
+def keep(change):
+    return change.gain > 0  # a comment
+```

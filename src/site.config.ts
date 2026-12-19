@@ -3,9 +3,9 @@ export const SITE = {
   url: 'https://avivohayon.dev',
   title: 'HoldOut',
   byline: 'Aviv Ohayon',
-  tagline: 'AI engineering, organizational context and evaluation',
+  tagline: 'AI, technology and what comes next',
   description:
-    'Aviv Ohayon writes about AI engineering: organizational context for AI tools, measuring and improving AI workflows, and the systems behind them.',
+    'Aviv Ohayon builds AI solutions for real engineering work and writes about context, AI workflows, defining and measuring success, and where tech is heading.',
   lang: 'en',
   locale: 'en_US',
   author: {
@@ -20,12 +20,13 @@ export const SITE = {
   },
 } as const;
 
-/** Landing page themes: each links to its tag page, and shows only when that tag has a published entry. */
+/** Landing page themes. Each links to its tag page once that tag has a published entry. */
 export const THEMES = [
+  { tag: 'ai-solutions', title: 'AI solutions', blurb: 'AI that does real work inside a real company: what to build, how it fits, and what it changes.' },
   { tag: 'context-engineering', title: 'Organizational context', blurb: 'Giving every AI tool the knowledge a teammate would have: curated, fresh and cited.' },
-  { tag: 'evaluation', title: 'Evaluation', blurb: 'Measuring AI workflows as systems, and improving them on purpose instead of by feel.' },
-  { tag: 'ai-agents', title: 'AI workflows', blurb: 'Agentic development workflows that do real engineering work inside a real company.' },
-] as const;
+  { tag: 'evaluation', title: 'Defining and measuring success', blurb: 'Deciding what good looks like, then measuring AI systems so they improve on purpose, not by feel.' },
+  { tag: 'future-of-tech', title: 'Technology, now and next', blurb: "Thoughts on today's hardest problems in technology, and where the solutions are heading." },
+] as const
 
 /** The four content sections, in navigation order. A section with no published item is hidden. */
 export const SECTIONS = [

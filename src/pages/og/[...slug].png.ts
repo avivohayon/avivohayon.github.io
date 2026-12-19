@@ -13,7 +13,7 @@ const mono = () => readFileSync(require.resolve('@fontsource/geist-mono/files/ge
 
 export async function getStaticPaths() {
   const pages: { params: { slug: string }; props: { title: string; kicker: string } }[] = [
-    { params: { slug: 'site' }, props: { title: 'Measured AI engineering.', kicker: SITE.tagline } },
+    { params: { slug: 'site' }, props: { title: 'Building what comes next.', kicker: SITE.tagline } },
   ];
   for (const s of await liveSections()) {
     for (const e of s.entries) pages.push({ params: { slug: `${s.id}/${e.id}` }, props: { title: e.data.title, kicker: s.label } });

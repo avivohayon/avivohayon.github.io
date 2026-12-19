@@ -16,6 +16,19 @@ export const TOKENS = {
     accentSoft: 'rgba(61, 230, 200, 0.14)', // accent wash behind selected items
     dev: '#8E9BB2', // "dev / training" in charts, the logo's grid
     ghost: '#5A6B88', // the logo's ghost cells
+    // Article colors (DESIGN.md, "Articles"): a cool family that pops without competing with the accent.
+    ice: '#9FE8FF', // the end of the article title's gradient
+    periwinkle: '#A8C7FF', // section headings (##), NOTE callouts
+    lilac: '#C9B8FF', // sub-headings (###), FROM ME callouts
+    amber: '#FFC983', // TRAP callouts only
+    noteSoft: 'rgba(168, 199, 255, 0.08)',
+    noteLine: 'rgba(168, 199, 255, 0.35)',
+    ideaSoft: 'rgba(61, 230, 200, 0.07)',
+    ideaLine: 'rgba(61, 230, 200, 0.35)',
+    meSoft: 'rgba(201, 184, 255, 0.08)',
+    meLine: 'rgba(201, 184, 255, 0.35)',
+    trapSoft: 'rgba(255, 201, 131, 0.07)',
+    trapLine: 'rgba(255, 201, 131, 0.35)',
   },
   font: {
     sans: "'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif",

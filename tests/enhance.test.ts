@@ -21,4 +21,18 @@ describe('enhanceEntryHtml', () => {
     expect(out).toContain('<figure class="visual-slot" data-visual="rag-vs-wiki">');
     expect(out).toContain('RAG &lt;vs&gt; wiki');
   });
+
+  it('turns [!NOTE], [!IDEA], [!ME] and [!TRAP] quotes into callouts, and leaves plain quotes alone', () => {
+    const out = enhanceEntryHtml('<blockquote>\n<p>[!TRAP]\nA <strong>trap</strong>.</p>\n</blockquote><blockquote><p>Plain.</p></blockquote>');
+    expect(out).toContain('<aside class="callout callout-trap" aria-label="Trap">');
+    expect(out).toContain('<p class="callout-label">Trap</p><p>A <strong>trap</strong>.</p>');
+    expect(out).toContain('<blockquote><p>Plain.</p></blockquote>');
+    for (const t of ['NOTE', 'IDEA', 'ME']) expect(enhanceEntryHtml(`<blockquote><p>[!${t}] x</p></blockquote>`)).toContain('class="callout callout-');
+  });
+
+  it('gives code blocks a header with the language and a copy button', () => {
+    const out = enhanceEntryHtml('<pre class="astro-code holdout" style="x" tabindex="0" data-language="python"><code>a</code></pre>');
+    expect(out).toContain('<figure class="code-block"><figcaption class="code-head"><span class="code-lang">python</span><button type="button" class="code-copy">Copy</button>');
+    expect(out).toContain('<code>a</code></pre></figure>');
+  });
 });

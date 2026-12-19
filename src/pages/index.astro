@@ -9,7 +9,7 @@ import { getPublished, allTags, entryPath } from '../lib/content';
 const writing = (await getPublished('writing')).slice(0, 3);
 const projects = (await getPublished('projects')).slice(0, 3);
 const tags = new Set((await allTags()).keys());
-const themes = THEMES.filter((t) => tags.has(t.tag));
+const themes = THEMES.map((t) => ({ ...t, live: tags.has(t.tag) }));
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.jobTitle,
   url: SITE.url, sameAs: SITE.author.sameAs,
@@ -19,9 +19,9 @@ const person = {
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-text">
-      <p class="label">{SITE.title} · by {SITE.byline}</p>
-      <h1 id="hero-title">Measured AI engineering.</h1>
-      <p class="lead">I write about the context AI tools need to work inside a real company, and about measuring AI workflows so they get better on purpose, not by feel.</p>
+      <p class="label">{SITE.title} · {SITE.tagline}</p>
+      <h1 id="hero-title">Building what comes next.</h1>
+      <p class="lead">I'm {SITE.byline.split(' ')[0]}. I build AI solutions for real engineering work, and I write about what it takes: the context AI needs, the workflows that use it, how we define and measure success, and where technology is heading next.</p>
       <p class="hero-actions">
         {writing.length > 0 && <a class="button button-primary" href="/writing">Read the writing</a>}
         <a class="button" href="/about">About me</a>
@@ -44,16 +44,16 @@ const person = {
     </section>
   )}
 
-  {themes.length > 0 && (
+  {(
     <section class="home-section" aria-labelledby="themes">
       <div class="section-head"><p class="label" id="themes">What I work on</p></div>
       <ul class="theme-grid">
         {themes.map((t, i) => (
           <li class="card theme">
             <span class="theme-num">{String(i + 1).padStart(2, '0')}</span>
-            <h2 class="theme-title"><a href={`/tags/${t.tag}`}>{t.title}</a></h2>
+            <h2 class="theme-title">{t.live ? <a href={`/tags/${t.tag}`}>{t.title}</a> : t.title}</h2>
             <p>{t.blurb}</p>
-            <span class="chip">#{t.tag}</span>
+            {t.live && <span class="chip">#{t.tag}</span>}
           </li>
         ))}
       </ul>
