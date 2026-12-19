@@ -23,6 +23,8 @@ So someone tells it, every time. Before a task can start, a person has to know w
 
 The knowledge isn't missing. It sits in code, in repository docs, in team pages, in tickets and in people's heads. What's missing is the *context*: the right slice of that knowledge, assembled for the task in front of you. That makes context an execution dependency, not a documentation nice-to-have. A workflow that gets poor context produces confident, generic work, and no prompt fixes that.
 
+<!-- visual: context-tax | The manual context tax: know what matters, find it, pull it, structure it, paste it, then start. Repeated for every task, next to 'build it once, reuse it everywhere'. -->
+
 The idea we started from was simple: **build that context once, keep it, and let every person and every AI tool reuse it.**
 
 One warning up front. A knowledge base is only as good as what you feed it. "We already have the sources" is the easy part. Building context people can trust is the hard part, and it's an engineering problem.
@@ -37,6 +39,8 @@ The usual answer to "give the model our knowledge" is retrieval-augmented genera
 | **Reasoning** | Over raw text chunks, again on every question | Once, when a source is ingested. Then the page is simply read. |
 | **Evaluation** | Retrieval quality and answer quality, tested continuously | One AI step per change, reviewed once by a person |
 | **Transparency** | Opaque vectors that only a machine can read | Plain pages that cite their sources |
+
+<!-- visual: rag-vs-wiki | Side by side: RAG retrieves similar chunks from vectors on every question; the wiki starts at the right page and follows curated links. -->
 
 Put shortly: RAG is a database you host and reason over; the wiki is a repository you read.
 
@@ -66,6 +70,8 @@ Two months later, Google Cloud published the [Open Knowledge Format (OKF)](https
 
 An OKF bundle is a folder of Markdown files. Each file is one concept, its path is its identity, and a small YAML header says what it is. The only required field is `type`; the rest (title, description, tags and so on) is optional, and a reader must accept types and fields it doesn't know. Pages link to each other with ordinary Markdown links, which turns a folder of files into a graph.
 
+<!-- visual: two-foundations | Karpathy's three layers (raw sources, LLM-owned wiki, schema) and an OKF bundle (one file per concept, type in the header, links), merging into our design. -->
+
 ### What we took from each
 
 Karpathy gives the **method**: raw sources in, an LLM-curated wiki out, kept current instead of re-derived. But the method alone gives no shared structure. With many authors, one idea ends up with two homes, say a "runbook" page and a "how to run" page, and the wiki slowly drifts.
@@ -90,6 +96,8 @@ That last point became our most important design rule: **code owns state, AI own
 - It checks every page against the format, and draws the relation graph from the links in the pages.
 - It decides when the wiki is complete. The AI never reports "done" by itself.
 
+<!-- visual: knowledge-compiler | The compiler pipeline: raw sources, the deterministic tool (fingerprints, work list), the AI curator writes pages, checks, a review pull request, the wiki. Code steps and AI steps in different colors. -->
+
 The AI does only what needs judgment: reading a source, deciding which page it belongs to, and writing or extending that page. If the code and the AI disagree about state, the code wins.
 
 A curated page is a synthesis, not a copy. A raw note is one of several sources for a page, and each later source adds a sentence, updates a tag or adds a link. The curated pages are the *map*, short and connected. The raw files are the *territory*, long and complete, kept for the rare question the map can't answer.
@@ -105,15 +113,23 @@ An agent never reads the whole wiki. It runs a tiny search, opens one page, and 
 
 Search itself has no AI in it. It ranks by keywords: a match in a page's title counts most, then its tags and description, then its body. That has a practical consequence: **a page's description and tags decide whether it's found.** Writing them well is part of the work.
 
+<!-- visual: gradual-discovery | Animated: a tiny search returns a short list, the agent opens one page, then follows one link. Nothing else is read. -->
+
 Because the agent reads a short list and then one page, the number of tokens per question stays roughly flat as the wiki grows. The search work does grow, because the search scans every page, and that's comfortable into the tens of thousands of pages. Past that, the path is known: a search index, a partial checkout, and optionally semantic search over the curated pages.
 
+<!-- visual: tokens-flat | Chart: tokens per question stay flat as the wiki grows, while search work grows slowly. Illustrative shape, no internal numbers. -->
+
 The relation graph is a side effect we didn't plan for and now rely on. Every link between pages becomes an edge, so the wiki draws its own map of the company: which services talk to which, who owns what, and which decisions shaped them.
+
+<!-- visual: relation-graph | An interactive relation graph: every link between pages is an edge; click a node to see its page, tags and neighbors. -->
 
 ## Greenfield is easy; brownfield is the real job
 
 If you're one person, or a ten-person startup, you can build this in a weekend. You have one way of writing, a handful of sources, and the knowledge base grows together with the company. You can set the standard on day one, and everyone follows it, because "everyone" is a few people.
 
 A large company that already exists is a different problem. Ours has a hundred-plus services, a large shared monolith with many teams working in it, a set of microservices around it, and teams that each document (or don't) in their own way. Nobody waits for a knowledge project. Here are the hard problems we hit, and what we did about each.
+
+<!-- visual: greenfield-vs-brownfield | Greenfield (one writer, one standard, a few sources) next to brownfield (many services, a shared monolith, many teams and sources), with the eight problems marked on the brownfield side. -->
 
 ### 1. One standard for many ways of working
 
@@ -143,6 +159,8 @@ Every service needs one home in the wiki, and teams argue about it. We use one p
 
 A wiki that's out of date is worse than no wiki, because people trust it. Our first answer was to keep docs next to code: when an engineer changes code, a docs skill proposes the doc change in the same pull request, and a person reviews both together. That gives two promises at once: **fresh**, because the docs change with the code, and **true**, because a person checks them where the change happens.
 
+<!-- visual: freshness-loop | The freshness loop: code change, docs change in the same pull request, a person reviews both, merge, transport to raw, the curator updates the wiki. -->
+
 We also learned the limit of that approach. A reminder that only warns doesn't change behavior: most feature pull requests still shipped without a docs change. Per-repository docs edits also collide when many changes land in parallel. So our next step is a central pipeline that updates the docs from merged changes, instead of asking every engineer to remember. Downstream of all of it, a scheduled curator run picks up whatever changed and folds it into the wiki.
 
 ### 7. Getting engineers to care
@@ -166,11 +184,15 @@ All of this would be a nice internal wiki if people had to remember to open it. 
 
 The adapter is one reusable skill. Any workflow, or any person, calls it with a question. It makes sure the wiki is present and up to date, loads the wiki's *own* instructions and query skill fresh after every sync, and returns an answer with cited pages plus a list of what it couldn't find. Because the adapter reads those instructions live, every improvement to how the wiki answers reaches every workflow without a plugin change. The adapter owns the sync and nothing else.
 
+<!-- visual: adapter | Many workflows (product, code exploration, code review, on-call) calling one small adapter, which syncs and reads one wiki. -->
+
 Three examples of what plugging it in changed:
 
 - **Product work.** A product workflow takes a one-line idea and grounds it in the wiki before writing anything. It finds the right domain and the services involved, and drafts an epic and stories that name real services. It gives a strong starting base to shape into real tickets, not finished ones. With the wiki switched off, the output says so.
 - **Exploring code before planning.** Before a coding agent plans a change, it reads what the wiki documents about the area: owners, flows, decisions. Planning starts from how the company works, not from a cold read of the code.
 - **The cross-service map.** One question asked the wiki how messages flow through one product area. The answer was a diagram spanning several services, message topics and vendors, plus a list of what the wiki didn't know. Each gap is a doc to write next.
+
+<!-- visual: cross-service-map | An illustrative cross-service map with made-up service names: services, message topics and vendors, with the seams where problems hide highlighted. -->
 
 That last example taught us the most valuable thing the brain does. Each repository documents itself, and the wiki connects the dots. The interesting problems live at the seams between services, where no single team looks: two services with different words for the same status, an identifier typed one way here and another way there, a fallback path nobody remembered. You only see those when the whole picture is in one place.
 

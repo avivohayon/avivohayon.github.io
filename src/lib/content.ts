@@ -38,6 +38,7 @@ export function entryMarkdown(section: string, entry: Entry): string {
   const body = (entry.body ?? '')
     .split('\n')
     .filter((l) => !/^(import|export)\s/.test(l))
+    .filter((l) => !/^<!--\s*visual:/.test(l.trim())) // drafting placeholders are not content
     .join('\n')
     .replace(/^#\s+.*\n/, '') // the twin adds its own title
     .trim();

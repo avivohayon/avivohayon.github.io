@@ -95,6 +95,50 @@ describe('content pages', () => {
   });
 });
 
+describe('article standard (docs/article-standard.md)', () => {
+  for (const page of entryPages) {
+    describe(page, () => {
+      const root = parse(read(page));
+      const h2 = root.querySelectorAll('article h2');
+
+      it('shows the reading time', () => {
+        expect(root.querySelector('.meta .reading-time')?.text).toMatch(/^\d+ min read$/);
+      });
+
+      it('gives every h2 and h3 an id and a section link', () => {
+        for (const h of root.querySelectorAll('article h2, article h3')) {
+          const id = h.getAttribute('id');
+          expect(id, h.text).toBeTruthy();
+          expect(h.querySelector('a.heading-anchor')?.getAttribute('href')).toBe(`#${id}`);
+        }
+      });
+
+      it('has a table of contents listing every section when it has three or more', () => {
+        const toc = root.querySelector('nav.toc');
+        if (h2.length < 3) return expect(toc).toBeNull();
+        expect(toc?.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual(h2.map((h) => `#${h.getAttribute('id')}`));
+      });
+
+      it('has a reading progress bar and a back to top link', () => {
+        expect(root.querySelector('.progress')).not.toBeNull();
+        expect(root.querySelector('article#top')).not.toBeNull();
+        expect(root.querySelector('.back-to-top a')?.getAttribute('href')).toBe('#top');
+      });
+
+      it('has no visual placeholder left', () => {
+        expect(root.querySelector('.visual-slot')).toBeNull();
+        expect(read(page)).not.toMatch(/<!--\s*visual:/);
+      });
+    });
+  }
+
+  it('the fixture article exercises the table of contents and tables', () => {
+    const root = parse(read('writing/fixture-article.html'));
+    expect(root.querySelector('nav.toc')).not.toBeNull();
+    expect(root.querySelector('.table-wrap table')).not.toBeNull();
+  });
+});
+
 describe('drafts', () => {
   it('never ship', () => {
     expect(existsSync(join(DIST, 'writing/fixture-draft.html'))).toBe(false);
