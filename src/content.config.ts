@@ -35,7 +35,11 @@ export const collections = {
   }),
   projects: defineCollection({
     loader: loaderFor('projects'),
-    schema: common.extend({ repo: z.url().optional(), stack: z.array(z.string()).default([]) }),
+    schema: common.extend({
+      repo: z.url().optional(),
+      stack: z.array(z.string()).default([]),
+      video: z.string().regex(/^[\w-]{11}$/, 'a YouTube video id').optional(), // shown as a privacy-friendly embed
+    }),
   }),
   pages: defineCollection({
     loader: glob({ base: './src/content/pages', pattern: '*.{md,mdx}' }),

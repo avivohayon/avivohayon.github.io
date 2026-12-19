@@ -1,4 +1,4 @@
-name: CI
+name: CI and deploy
 on:
   pull_request:
   push:
@@ -28,4 +28,26 @@ jobs:
         with:
           name: lighthouse-report
           path: .lighthouseci/
-# The deploy to GitHub Pages is added at launch, not before.
+      # On main only: hand the checked build to GitHub Pages.
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
+
+  # Deploys to avivohayon.dev only after every check above passed on main.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-and-check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

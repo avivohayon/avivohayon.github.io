@@ -3,7 +3,7 @@ title: "Measured, not guessed: teaching an AI code reviewer"
 description: "How we measure an AI code reviewer and improve it on purpose: a public benchmark, an LLM judge, a locked holdout, and an optimizer that only proposes."
 tags: [code-review, evaluation, llm-as-judge, ai-agents, benchmarks]
 published: 2026-12-19
-draft: true
+draft: false
 ---
 
 ## The short version

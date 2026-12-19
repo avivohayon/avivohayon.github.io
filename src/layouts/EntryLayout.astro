@@ -71,7 +71,16 @@ const crumbs = {
           {d.draft && <span class="draft-badge">draft</span>}
         </p>
         <ul class="tags">{d.tags.map((t) => <li><a href={`/tags/${t}`}>#{t}</a></li>)}</ul>
+        {'stack' in d && d.stack.length > 0 && <ul class="chips stack" aria-label="Built with">{d.stack.map((t: string) => <li>{t}</li>)}</ul>}
+        {'repo' in d && d.repo && <p class="entry-actions"><a class="button" href={d.repo} rel="noopener">Code on GitHub ↗</a></p>}
       </header>
+      {'video' in d && d.video && (
+        <figure class="video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${d.video}`} title={`${d.title}: demo video`} loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <figcaption>Demo video</figcaption>
+        </figure>
+      )}
       <Fragment set:html={body} />
       <p class="back-to-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </article>

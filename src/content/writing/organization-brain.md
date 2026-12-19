@@ -3,7 +3,7 @@ title: "An organization's brain: the context every AI tool needs"
 description: "Every AI tool is only as good as the context it gets. How we built a curated, LLM-maintained wiki that any AI workflow can plug into, inside a large company."
 tags: [context-engineering, llm-wiki, knowledge-base, ai-agents, okf]
 published: 2026-12-19
-draft: true
+draft: false
 ---
 
 ## The short version
