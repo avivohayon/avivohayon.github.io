@@ -2,7 +2,17 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/writing/organization-brain.html",
+        "http://localhost/writing/measured-not-guessed.html",
+        "http://localhost/about.html",
+        "http://localhost/writing.html",
+        "http://localhost/projects.html",
+        "http://localhost/projects/fashion-llm.html",
+        "http://localhost/404.html"
+      ]
     },
     "assert": {
       "assertMatrix": [
