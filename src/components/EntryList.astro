@@ -1,0 +1,18 @@
+---
+import { entryPath, formatDate, readingMinutes, type Entry } from '../lib/content';
+interface Props { section: string; entries: Entry[]; headingLevel?: 2 | 3 }
+const { section, entries, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<ul class="entry-list">
+  {entries.map((e) => (
+    <li>
+      <p class="meta">
+        <time datetime={e.data.published.toISOString()}>{formatDate(e.data.published)}</time> · {readingMinutes(e.body)} min read
+        {e.data.draft && <span class="draft-badge">draft</span>}
+      </p>
+      <H><a href={entryPath(section, e.id)}>{e.data.title}</a></H>
+      <p>{e.data.description}</p>
+    </li>
+  ))}
+</ul>

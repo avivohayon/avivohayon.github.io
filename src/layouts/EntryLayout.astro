@@ -1,0 +1,56 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SECTIONS, SITE } from '../site.config';
+import { absolute, entryPath, formatDate, readingMinutes, type Entry } from '../lib/content';
+interface Props { section: (typeof SECTIONS)[number]['id']; entry: Entry }
+const { section, entry } = Astro.props;
+const d = entry.data;
+const sectionLabel = SECTIONS.find((s) => s.id === section)!.label;
+const path = entryPath(section, entry.id);
+const minutes = readingMinutes(entry.body);
+const article = {
+  '@context': 'https://schema.org',
+  '@type': section === 'notes' ? 'BlogPosting' : 'TechArticle',
+  headline: d.title,
+  description: d.description,
+  url: absolute(path),
+  image: absolute(`/og/${section}/${entry.id}.png`),
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  timeRequired: `PT${minutes}M`,
+  keywords: d.tags.join(', '),
+  inLanguage: SITE.lang,
+  author: { '@type': 'Person', name: SITE.author.name, url: SITE.author.url, sameAs: SITE.author.sameAs },
+  publisher: { '@type': 'Person', name: SITE.author.name },
+  mainEntityOfPage: absolute(path),
+};
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: sectionLabel, item: absolute(`/${section}`) },
+    { '@type': 'ListItem', position: 3, name: d.title, item: absolute(path) },
+  ],
+};
+---
+<BaseLayout title={d.title} description={d.description} path={path} mdPath={`${path}.md`}
+  ogImage={`/og/${section}/${entry.id}.png`} type="article" published={d.published} updated={d.updated}
+  tags={d.tags} jsonLd={[article, crumbs]}>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li><a href={`/${section}`}>{sectionLabel}</a></li><li aria-current="page">{d.title}</li></ol>
+  </nav>
+  <article>
+    <header>
+      <h1>{d.title}</h1>
+      <p class="muted">{d.description}</p>
+      <p class="meta">
+        <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time> · {minutes} min read
+        {d.updated && <> · updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></>}
+        {d.draft && <span class="draft-badge">draft</span>}
+      </p>
+      <ul class="tags">{d.tags.map((t) => <li><a href={`/tags/${t}`}>#{t}</a></li>)}</ul>
+    </header>
+    <slot />
+  </article>
+</BaseLayout>

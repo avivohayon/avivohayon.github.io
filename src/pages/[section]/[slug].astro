@@ -1,0 +1,13 @@
+---
+import { render } from 'astro:content';
+import EntryLayout from '../../layouts/EntryLayout.astro';
+import { liveSections } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await liveSections()).flatMap((s) =>
+    s.entries.map((entry) => ({ params: { section: s.id, slug: entry.id }, props: { section: s.id, entry } })),
+  );
+}
+const { section, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<EntryLayout section={section} entry={entry}><Content /></EntryLayout>

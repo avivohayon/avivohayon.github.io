@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site.config';
+import { absolute, allTags, entryPath } from '../../lib/content';
+export async function getStaticPaths() {
+  return [...(await allTags())].map(([tag, items]) => ({ params: { tag }, props: { tag, items } }));
+}
+const { tag, items } = Astro.props;
+const description = `Everything ${SITE.author.name} has published about ${tag}: articles, notes, talks and projects on AI engineering.`;
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: `#${tag}`, item: absolute(`/tags/${tag}`) },
+  ],
+};
+---
+<BaseLayout title={`#${tag}`} description={description} path={`/tags/${tag}`} mdPath={`/tags/${tag}.md`} ogImage="/og/site.png" jsonLd={[crumbs]}>
+  <h1>#{tag}</h1>
+  <ul class="entry-list">
+    {items.map(({ section, entry }) => <li><a href={entryPath(section, entry.id)}>{entry.data.title}</a> <span class="meta">({section})</span></li>)}
+  </ul>
+</BaseLayout>
