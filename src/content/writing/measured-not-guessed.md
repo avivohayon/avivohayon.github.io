@@ -14,11 +14,11 @@ draft: false
 - We keep only winners: a change ships when it helps on the data we tuned on *and* holds on the data we never saw, without breaking a floor or the budget.
 - The reviewer reads the company's knowledge base, the [organization's brain](/writing/organization-brain), so it can review like a teammate who knows how we build things.
 
-This is work we did at Lendbuzz with my team lead, Dani Shemesh. His series [Designing Agentic Development Workflows](https://fullgc.github.io/designing-agentic-development-workflows-part-1/) explains how these workflows are built. This article is about the part that comes after: knowing whether one of them is any good, and making it better on purpose.
+This is work I do with my team lead, Dani Shemesh, inside a large company. His series [Designing Agentic Development Workflows](https://fullgc.github.io/designing-agentic-development-workflows-part-1/) explains how these workflows are built. This article is about the part that comes after: knowing whether one of them is any good, and making it better on purpose.
 
 ## The reviewer in one picture
 
-The reviewer is one workflow in a family of AI development workflows. Its job is narrow: read a change, and produce a short list of verified, cited findings that a person approves before anything is posted. It's advisory by design. It never edits code, never merges and never blocks a merge.
+The reviewer is one workflow in a family of AI development workflows. Its job is narrow: read a change, and produce a short list of verified, cited findings that a person approves before anything is posted. It's advisory by design. It never edits code, never merges and never blocks a merge. It adds to human review and the security tools a team already runs; it never replaces them.
 
 A run goes through a fixed chain:
 
@@ -30,12 +30,12 @@ A run goes through a fixed chain:
    - **spec:** whether the change does what the ticket asked,
    - **correctness:** logic bugs, error handling, edge cases,
    - **tests:** defects the tests would miss,
-   - **security:** runs when the scope flags a risky surface.
+   - **security:** authentication, secrets and unsafe input.
 5. **Synthesis.** Findings are merged, deduplicated and ranked into one list.
 6. **Verify.** One adversarial critic re-checks every finding against the diff and its evidence, marks it confirmed or plausible, and drops speculation. No finding survives without evidence.
 7. **Human gate.** A person reads the review, drops or edits findings, and approves. Only then does anything reach the pull request.
 
-<!-- visual: review-chain | The review chain as a pipeline: package, scope, five parallel lanes, synthesis, verify, human gate, posted comments. Deterministic steps and AI steps in different colors. -->
+<!-- visual: review-chain | The review chain as a pipeline: package, scope, context, five parallel lanes, synthesis, verify, human gate, posted comments. Deterministic steps and AI steps in different colors. -->
 
 By default the reviewer runs at a **light** depth: at most eight findings, no nitpicks, and nothing serious is ever cut. A deeper mode adds a fix-writing step and more room. Light became the default because, on a real pull request, it was clearly faster and cheaper and found the same serious problems.
 

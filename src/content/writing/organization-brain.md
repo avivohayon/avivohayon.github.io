@@ -13,7 +13,7 @@ draft: false
 - We built a curated wiki that an LLM maintains from the company's raw sources, and that any AI tool can read through one small adapter. It stands on two public ideas: Karpathy's LLM wiki and Google's Open Knowledge Format.
 - Building it for one person or a young startup is easy. Building it inside a large, living company, with many services, a shared monolith and many teams that each work their own way, is the real job, and most of this article is about that.
 
-This is work we did at Lendbuzz, where I build AI infrastructure with my team lead, Dani Shemesh. His series [Designing Agentic Development Workflows](https://fullgc.github.io/designing-agentic-development-workflows-part-1/) describes the workflows we built; this article is about the context those workflows run on.
+This is work I do with my team lead, Dani Shemesh, building AI infrastructure inside a large company. His series [Designing Agentic Development Workflows](https://fullgc.github.io/designing-agentic-development-workflows-part-1/) describes the workflows we built; this article is about the context they run on.
 
 ## Knowledge is valuable, context is expensive
 
@@ -130,7 +130,7 @@ The relation graph is a side effect we didn't plan for and now rely on. Every li
 
 If you're one person, or a ten-person startup, you can build this in a weekend. You have one way of writing, a handful of sources, and the knowledge base grows together with the company. You can set the standard on day one, and everyone follows it, because "everyone" is a few people.
 
-A large company that already exists is a different problem. Ours has a hundred-plus services, a large shared monolith with many teams working in it, a set of microservices around it, and teams that each document (or don't) in their own way. Nobody waits for a knowledge project. Here are the hard problems we hit, and what we did about each.
+A large company that already exists is a different problem. Ours has many services, a large shared monolith with many teams working in it, a set of microservices around it, and teams that each document (or don't) in their own way. Nobody waits for a knowledge project. Here are the hard problems we hit, and what we did about each.
 
 <!-- visual: greenfield-vs-brownfield | Greenfield (one writer, one standard, a few sources) next to brownfield (many services, a shared monolith, many teams and sources), with the eight problems marked on the brownfield side. -->
 
@@ -142,7 +142,7 @@ So the standard became **one standard per family**. A product service needs a fu
 
 ### 2. Meeting teams where they already write
 
-You can't ask a hundred services to move their docs into your wiki. So we didn't. Knowledge stays where its owners keep it (repository docs, team pages in the company wiki, published docs sites), and plain transports copy it into the wiki's raw layer on a schedule. The transports have no AI in them: they copy, open one pull request, and stop. Curation happens later, in one place.
+You can't ask every service to move its docs into your wiki. So we didn't. Knowledge stays where its owners keep it (repository docs, team pages in the company wiki, published docs sites), and plain transports copy it into the wiki's raw layer on a schedule. The transports have no AI in them: they copy, open one pull request, and stop. Curation happens later, in one place.
 
 ### 3. Writing the first draft for them
 
@@ -170,7 +170,7 @@ The wiki itself stays current easily: transports copy whatever changed in the so
 **Option A: docs change inside the pull request.** When an engineer changes code, a docs skill proposes the matching doc change in the same pull request, either run by the engineer or by a bot in CI. A person reviews code and docs together, and a CI check makes sure the docs step happened: first as a warning, later as a required check that blocks the merge.
 
 - It gives two promises at once: **fresh**, because the docs change with the code, and **true**, because a person checks them where the change happens.
-- But it depends on a step in every pull request. Our warning-only check taught us that a reminder doesn't change behavior: most feature pull requests still merged without a docs change. Making it block merges works, but adds friction exactly where AI tooling is supposed to remove it.
+- But it depends on a step in every pull request. Our warning-only check taught us that a reminder alone doesn't change behavior: docs changes stayed the exception. Making it block merges works, but adds friction exactly where AI tooling is supposed to remove it.
 - Every pull request now edits shared docs files, so parallel pull requests, by people or by agents, start to collide on them.
 - And every change to *what* the docs capture becomes a rollout: a new skill version that every team has to run, in every repository.
 
@@ -212,11 +212,11 @@ Three examples of what plugging it in changed:
 
 - **Product work.** A product workflow takes a one-line idea and grounds it in the wiki before writing anything. It finds the right domain and the services involved, and drafts an epic and stories that name real services. It gives a strong starting base to shape into real tickets, not finished ones. With the wiki switched off, the output says so.
 - **Exploring code before planning.** Before a coding agent plans a change, it reads what the wiki documents about the area: owners, flows, decisions. Planning starts from how the company works, not from a cold read of the code.
-- **The cross-service map.** One question asked the wiki how messages flow through one product area. The answer was a diagram spanning several services, message topics and vendors, plus a list of what the wiki didn't know. Each gap is a doc to write next.
+- **The cross-service map.** One question asked the wiki how one business flow moves through the system. The answer was a diagram spanning several services, message topics and outside providers, plus a list of what the wiki didn't know. Each gap is a doc to write next.
 
-<!-- visual: cross-service-map | An illustrative cross-service map with made-up service names: services, message topics and vendors, with the seams where problems hide highlighted. -->
+<!-- visual: cross-service-map | An illustrative cross-service map in a made-up online store: services, message topics and carriers, with the seams where problems tend to hide highlighted. -->
 
-That last example taught us the most valuable thing the brain does. Each repository documents itself, and the wiki connects the dots. The interesting problems live at the seams between services, where no single team looks: two services with different words for the same status, an identifier typed one way here and another way there, a fallback path nobody remembered. You only see those when the whole picture is in one place.
+That last example taught us the most valuable thing the brain does. Each repository documents itself, and the wiki connects the dots. The interesting problems live at the seams between services, where no single team looks. They are the kind of thing no single repository shows: two services with different words for the same status, an identifier typed one way here and another way there, a fallback path nobody remembers. You only see those when the whole picture is in one place.
 
 ## What we learned
 

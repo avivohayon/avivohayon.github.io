@@ -164,7 +164,7 @@ h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-vi
 .back-to-top a { color: var(--color-muted); }
 
 /* Contents list: numbered sections and a rail that fills in aqua as you read. */
-.entry-grid { display: grid; gap: var(--space-md); }
+.entry-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } /* minmax(0, …): a wide table or diagram can't stretch the page on phones */
 .toc { margin-top: var(--space-lg); border: 1px solid var(--color-line); border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md); background: var(--color-surface); }
 .toc summary { cursor: pointer; display: flex; justify-content: space-between; font-size: var(--size-xs); text-transform: uppercase; color: var(--color-faint); padding: var(--space-sm) 0; }
 .toc-pct { color: var(--color-accent); }

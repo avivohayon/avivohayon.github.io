@@ -89,7 +89,7 @@ const gradualDiscovery = () => svg('gradual-discovery', 720, 300, 'Gradual disco
   box(0, 48, 210, 40, 'search: "retry policy"', 'code'),
   arrow([[210, 68], [246, 68]], { accent: true }),
   badge(256, 12, 2, 'ai'), text(274, 16, 'a short list, one opened', 'v-k'),
-  ...['Payment retries', 'Retry policy', 'Vendor fallback', 'Timeouts'].map((l, i) => box(246, 26 + i * 30, 190, 24, l, i === 1 ? 'ai' : 'plain')),
+  ...['Order retries', 'Retry policy', 'Carrier fallback', 'Timeouts'].map((l, i) => box(246, 26 + i * 30, 190, 24, l, i === 1 ? 'ai' : 'plain')),
   arrow([[436, 68], [486, 68]], { accent: true }),
   box(486, 26, 168, 92, 'Retry policy', 'store', 'one page read'),
   badge(700, 140, 3, 'ai'),
@@ -119,14 +119,14 @@ const GRAPH = {
   nodes: [
     { id: 'orders', label: 'orders-api', type: 'service', tags: 'orders, api', x: 170, y: 110 },
     { id: 'payments', label: 'payments', type: 'service', tags: 'payments, money', x: 360, y: 60 },
-    { id: 'ledger', label: 'ledger', type: 'service', tags: 'money, records', x: 550, y: 110 },
+    { id: 'ledger', label: 'inventory', type: 'service', tags: 'stock, records', x: 550, y: 110 },
     { id: 'bus', label: 'events bus', type: 'service', tags: 'messaging, async', x: 360, y: 190 },
     { id: 'idem', label: 'Idempotency', type: 'concept', tags: 'reliability', x: 160, y: 270 },
     { id: 'retry', label: 'Retry policy', type: 'concept', tags: 'reliability, rules', x: 350, y: 320 },
-    { id: 'runbook', label: 'Runbook: failed payment', type: 'guide', tags: 'on-call', x: 560, y: 270 },
+    { id: 'runbook', label: 'Runbook: stuck order', type: 'guide', tags: 'on-call', x: 560, y: 270 },
     { id: 'adr', label: 'Decision: async events', type: 'decision', tags: 'architecture', x: 90, y: 190 },
-    { id: 'team', label: 'Team: core payments', type: 'team', tags: 'ownership', x: 640, y: 40 },
-    { id: 'fallback', label: 'Vendor fallback', type: 'concept', tags: 'vendors, reliability', x: 620, y: 340 },
+    { id: 'team', label: 'Team: checkout', type: 'team', tags: 'ownership', x: 640, y: 40 },
+    { id: 'fallback', label: 'Carrier fallback', type: 'concept', tags: 'carriers, reliability', x: 620, y: 340 },
   ],
   edges: [['orders', 'payments'], ['payments', 'ledger'], ['orders', 'bus'], ['payments', 'bus'], ['ledger', 'bus'], ['orders', 'idem'], ['payments', 'retry'], ['idem', 'retry'], ['retry', 'runbook'], ['ledger', 'runbook'], ['adr', 'bus'], ['team', 'payments'], ['team', 'ledger'], ['fallback', 'runbook'], ['fallback', 'payments']],
 };
@@ -144,7 +144,7 @@ const relationGraph = () => {
 };
 
 const greenBrown = () => svg('greenfield-vs-brownfield', 720, 400, 'Greenfield compared with brownfield',
-  'Greenfield: one writer, one standard and a few sources grow a wiki together with the company. Brownfield: a shared monolith with many teams, a hundred-plus services and knowledge spread across repo docs, team pages, tickets and people, with the eight problems we hit marked by number.', [
+  'Greenfield: one writer, one standard and a few sources grow a wiki together with the company. Brownfield: a shared monolith with many teams, many services and knowledge spread across repo docs, team pages, tickets and people, with the eight problems we hit marked by number.', [
   panel(0, 0, 230, 400, 'Greenfield', 'ONE SMALL TEAM'),
   box(24, 66, 182, 40, 'One writer', 'human'),
   box(24, 116, 182, 40, 'One standard', 'code'),
@@ -156,7 +156,7 @@ const greenBrown = () => svg('greenfield-vs-brownfield', 720, 400, 'Greenfield c
   box(270, 60, 200, 128, 'Shared monolith', 'store', 'many teams inside'),
   ...[[300, 160], [330, 168], [360, 158], [390, 170], [420, 160], [445, 168]].map(([x, y]) => circle(x, y, 5, 'v-dot')),
   ...Array.from({ length: 12 }, (_, n) => rect(490 + (n % 3) * 72, 60 + Math.floor(n / 3) * 32, 62, 24, 'v-svc', 5)),
-  text(595, 202, '100+ services', 'v-s', 'middle'),
+  text(595, 202, 'many services', 'v-s', 'middle'),
   ...[['Repo docs', 270], ['Team pages', 378], ['Tickets', 486], ["People's heads", 594]].map(([l, x]) => box(x as number, 222, (x as number) === 594 ? 110 : 100, 34, l as string, 'store')),
   badge(470, 62, 4), badge(704, 62, 1), badge(378, 222, 2), badge(270, 222, 5),
   ...['One standard, many teams', 'Where teams already write', 'Writing the first draft', 'A monolith, many owners', 'Where knowledge lives', 'Staying fresh at scale', 'Getting engineers to care', 'Trust, and proving it helps'].flatMap((l, i) => {
@@ -200,25 +200,25 @@ const adapter = () => svg('adapter', 720, 255, 'One adapter for every workflow',
 ]);
 
 const crossService = () => svg('cross-service-map', 720, 345, 'An illustrative cross-service map',
-  'Made-up services, message topics and vendors. Orders and a scheduler publish events that a messaging service consumes; a templates service feeds it; it sends through two vendors and a backup. Circles mark the seams where problems hide: a status named differently, an id typed differently, and a fallback nobody remembered.', [
-  box(20, 40, 130, 44, 'orders'), box(180, 48, 120, 28, 'order.created', 'store'),
+  'A made-up online store. Checkout and a scheduler publish events that a shipping service consumes; a warehouse service feeds it; it ships through two carriers and a backup. Circles mark the kind of seams where problems hide: a status named differently, an id typed differently, and a fallback nobody remembers.', [
+  box(20, 40, 130, 44, 'checkout'), box(180, 48, 120, 28, 'order.placed', 'store'),
   arrow([[150, 62], [180, 62]]), arrow([[300, 62], [400, 62], [400, 130]]),
-  box(20, 140, 130, 44, 'templates'), arrow([[150, 162], [330, 162]]),
-  box(20, 240, 130, 44, 'scheduler'), box(180, 248, 120, 28, 'job.due', 'store'),
+  box(20, 140, 130, 44, 'warehouse'), arrow([[150, 162], [330, 162]]),
+  box(20, 240, 130, 44, 'scheduler'), box(180, 248, 120, 28, 'pickup.due', 'store'),
   arrow([[150, 262], [180, 262]]), arrow([[300, 262], [370, 262], [370, 186]]),
-  box(330, 130, 140, 56, 'messaging', 'plain', 'service'),
-  box(560, 50, 150, 40, 'SMS vendor'), box(560, 140, 150, 40, 'Email vendor'), box(560, 240, 150, 40, 'Backup SMS'),
+  box(330, 130, 140, 56, 'shipping', 'plain', 'service'),
+  box(560, 50, 150, 40, 'Carrier A'), box(560, 140, 150, 40, 'Carrier B'), box(560, 240, 150, 40, 'Backup carrier'),
   arrow([[470, 145], [520, 145], [520, 70], [560, 70]]), arrow([[470, 160], [560, 160]]), arrow([[470, 174], [520, 174], [520, 260], [560, 260]], { dashed: true }),
   circle(400, 100, 15, 'v-seam'), text(382, 104, 'status named differently', 'v-s v-warn-t', 'end'),
   circle(240, 162, 15, 'v-seam'), text(240, 196, 'id typed differently', 'v-s v-warn-t', 'middle'),
-  circle(520, 215, 15, 'v-seam'), text(710, 302, 'a fallback nobody remembered', 'v-s v-warn-t', 'end'),
-  text(20, 334, 'Illustrative: made-up names. Circles mark the seams where problems hide.', 'v-s'),
+  circle(520, 215, 15, 'v-seam'), text(710, 302, 'a fallback nobody remembers', 'v-s v-warn-t', 'end'),
+  text(20, 334, 'Illustrative: a made-up store. Circles mark the kind of seams where problems hide.', 'v-s'),
 ]);
 
 // ---------- Measured, not guessed ----------
 
 const reviewChain = () => svg('review-chain', 720, 316, 'The review chain',
-  'A script packages the change and scores its risk. A context step gathers the repository rules and, on a risky change, asks the company wiki through the wiki adapter; those pages go to the spec lane only. Five AI reviewer lanes run in parallel: standards, spec, correctness, tests, and security when the scope is risky. A synthesis step merges and ranks the findings, an adversarial critic verifies each one, a person approves at the human gate, and only then are comments posted.', [
+  'A script packages the change and scores its risk. A context step gathers the repository rules and, on a risky change, asks the company wiki through the wiki adapter; those pages go to the spec lane only. Five AI reviewer lanes run in parallel: standards, spec, correctness, tests and security. A synthesis step merges and ranks the findings, an adversarial critic verifies each one, a person approves at the human gate, and only then are comments posted.', [
   box(0, 112, 70, 56, 'Package', 'code', 'snapshot'), arrow([[70, 140], [84, 140]]),
   box(84, 112, 70, 56, 'Scope', 'code', 'risk'), arrow([[154, 140], [168, 140]]),
   box(60, 20, 110, 46, 'Company wiki', 'store', 'via the adapter'),
@@ -226,10 +226,9 @@ const reviewChain = () => svg('review-chain', 720, 316, 'The review chain',
   box(168, 112, 70, 56, 'Context', 'code', 'rules'),
   ...['standards', 'spec', 'correctness', 'tests', 'security'].flatMap((l, i) => {
     const y = 40 + i * 42; const ly = y + 17;
-    return [arrow([[238, 140], [246, 140], [246, ly], [256, ly]], { accent: i === 1 }), box(256, y, 110, 34, l, 'ai', undefined, i === 4 ? 'data-optional="true"' : ''), arrow([[366, ly], [374, ly], [374, 140], [384, 140]])];
+    return [arrow([[238, 140], [246, 140], [246, ly], [256, ly]], { accent: i === 1 }), box(256, y, 110, 34, l, 'ai'), arrow([[366, ly], [374, ly], [374, 140], [384, 140]])];
   }),
-  text(311, 262, 'security runs on risky scope', 'v-s', 'middle'),
-  text(311, 278, 'wiki pages reach the spec lane only', 'v-s v-lab-x', 'middle'),
+  text(311, 270, 'wiki pages reach the spec lane only', 'v-s v-lab-x', 'middle'),
   box(384, 112, 78, 56, 'Synthesis', 'ai', 'merge, rank'), arrow([[462, 140], [474, 140]]),
   box(474, 112, 76, 56, 'Verify', 'ai', 'a critic'), arrow([[550, 140], [562, 140]], { accent: true }),
   box(562, 112, 76, 56, ['Human', 'gate'], 'human'), arrow([[638, 140], [650, 140]], { accent: true }),

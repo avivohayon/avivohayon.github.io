@@ -6,8 +6,10 @@ The rules every article and artifact on this site follows. This file is the sing
 
 - **One complete piece, published whole.** An article is end-to-end, split into clear sections, not a series released in parts. A later "Part 2" may link back.
 - **One message.** The article opens with a "short version" section of 3 to 5 bullets that a reader can stop after.
-- **Method, not business.** Teach how we did it. Name Lendbuzz once, as where we built it. No internal scores or numbers, and no internal service, repo, tool, ticket, team or people names. Public benchmarks may be named. **[checked: `npm run safety`]**
-- **Credit.** Work built with Dani Shemesh credits him near the top and links his [series](https://fullgc.github.io/designing-agentic-development-workflows-part-1/), linking his theory to our hands-on build.
+- **Method, not business.** Teach how we did it, at the level of Dani's series. **Don't name the employer**: write "a large company". No internal scores or numbers, no scale (service, team or repo counts), and no internal service, repo, tool, ticket, team or people names. Public benchmarks may be named. **[checked: `npm run safety`]**
+- **Security-neutral.** Describe what a check does, never when it is skipped (no "only runs on risky changes" for a security step). Don't describe real defects, vendor setups or where company data lives. If a reader could ask "where does this data go?", answer it only with facts that were confirmed.
+- **Illustrations from another world.** Diagrams with example systems use an unrelated, made-up domain (an online store, a library), never one that resembles the employer's real flows or team names.
+- **Credit.** Work built with Dani Shemesh credits him by name near the top (with his OK) and links his [series](https://fullgc.github.io/designing-agentic-development-workflows-part-1/), linking his theory to our hands-on build.
 - **Sources.** Every outside idea is named and linked to its original, not to a summary of it. Our own metaphors are marked as ours.
 - **Honest status.** Say what is done, what was tried and failed, and what is only a next step.
 - **Voice.** "We" for the work, "I" only for a personal line. Plain words, short sentences, no hype.
