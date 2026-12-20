@@ -29,7 +29,7 @@ links:
     href: "https://www.linkedin.com/in/aviv-ohayon-197993200/"
 ---
 
-I'm Aviv, an AI Solutions Software Engineer based in Tel Aviv, with a backend background. At Lendbuzz I build the infrastructure that lets AI tools do real engineering work inside a real company.
+I'm Aviv, an AI Solutions Software Engineer based in Tel Aviv, with a backend background. I build the infrastructure that lets AI tools do real engineering work inside a real company.
 
 Two questions drive most of what I write here:
 
